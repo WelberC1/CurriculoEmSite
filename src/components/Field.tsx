@@ -1,8 +1,17 @@
 import { useEffect, useRef } from 'react';
 
-// A sea of points seen in perspective: waves roll toward the viewer up to a glowing
-// horizon, the cursor lifts and lights the surface, and scroll quiets it behind content.
-const COLORS = ['#5b2bc2', '#7c3aed', '#a78bfa', '#d9ceff', '#ffffff'];
+// A living topographic map: contour lines of a slowly drifting terrain, traced with
+// marching squares. The cursor raises a hill (rings form around it) and scroll quiets it.
+const LOW = [234, 122, 18];
+const HIGH = [252, 211, 138];
+const LEVELS = Array.from({ length: 19 }, (_, i) => -0.9 + i * 0.15);
+const STYLES = LEVELS.map((_, i) => {
+  const k = i / (LEVELS.length - 1);
+  const c = LOW.map((v, j) => Math.round(v + (HIGH[j] - v) * k));
+  return { color: `rgb(${c})`, alpha: 0.14 + 0.42 * k, index: i % 4 === 0 };
+});
+// Marching squares: for each corner case, pairs of crossed edges (0 top, 1 right, 2 bottom, 3 left).
+const CASES = [[], [3, 2], [2, 1], [3, 1], [0, 1], [0, 1, 3, 2], [0, 2], [0, 3], [0, 3], [0, 2], [0, 3, 2, 1], [0, 1], [3, 1], [2, 1], [3, 2], []];
 
 export function Field() {
   const ref = useRef<HTMLCanvasElement>(null);
@@ -14,23 +23,35 @@ export function Field() {
 
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    let w = 0, h = 0, cols = 0, rows = 0, narrow = false;
-    const NEAR = 1.3, FAR = 13;
+    let w = 0, h = 0, cs = 18, nx = 0, ny = 0, narrow = false;
+    let grid = new Float32Array(0);
+    const glow = document.createElement('canvas');
+    const mask = document.createElement('canvas');
+    const hctx = glow.getContext('2d')!;
+    const mctx = mask.getContext('2d')!;
 
     const build = () => {
       w = window.innerWidth;
       h = window.innerHeight;
       narrow = w < 900;
-      canvas.width = Math.round(w * dpr);
-      canvas.height = Math.round(h * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      cols = narrow ? 84 : 160;
-      rows = narrow ? 60 : 90;
+      cs = narrow ? 20 : 18;
+      nx = Math.ceil(w / cs) + 1;
+      ny = Math.ceil(h / cs) + 1;
+      grid = new Float32Array(nx * ny);
+      for (const [cv, c2] of [[canvas, ctx], [glow, hctx], [mask, mctx]] as const) {
+        cv.width = Math.round(w * dpr);
+        cv.height = Math.round(h * dpr);
+        c2.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
     };
     build();
 
-    const mouse = { x: -9999, y: -9999, tx: -9999, ty: -9999, px: 0, py: 0 };
+    const mouse = { x: -9999, y: -9999, tx: -9999, ty: -9999, a: 0 };
     const onMove = (e: PointerEvent) => {
+      if (mouse.tx < -9000) {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+      }
       mouse.tx = e.clientX;
       mouse.ty = e.clientY;
     };
@@ -42,73 +63,124 @@ export function Field() {
     const start = performance.now();
 
     const draw = (now: number) => {
-      const t = still ? 6 : (now - start) / 1000;
+      const t = still ? 40 : (now - start) / 1000;
       const scroll = window.scrollY;
       const hero = Math.max(0, 1 - scroll / h);
-      const level = 0.22 + 0.78 * hero;
+      const level = 0.3 + 0.7 * hero;
 
-      mouse.x += (mouse.tx - mouse.x) * 0.1;
-      mouse.y += (mouse.ty - mouse.y) * 0.1;
       const on = mouse.tx > -9000;
-      mouse.px += ((on ? mouse.tx / w - 0.5 : 0) - mouse.px) * 0.04;
-      mouse.py += ((on ? mouse.ty / h - 0.5 : 0) - mouse.py) * 0.04;
+      if (on) {
+        mouse.x += (mouse.tx - mouse.x) * 0.08;
+        mouse.y += (mouse.ty - mouse.y) * 0.08;
+      }
+      mouse.a += ((on ? 1 : 0) - mouse.a) * 0.05;
+      const r2 = 2 * (narrow ? 110 : 150) ** 2;
 
-      const f = w * (narrow ? 0.9 : 0.55);
-      const cx = w * 0.5 - mouse.px * 40;
-      // The horizon climbs a little as you leave the hero, so the sea flattens behind text.
-      const horizon = h * 0.46 + mouse.py * 24 - (1 - hero) * h * 0.12;
-      const camH = 1.5;
-
-      ctx.clearRect(0, 0, w, h);
-
-      // Horizon glow: the light the sea reflects.
-      const glow = ctx.createRadialGradient(cx, horizon, 0, cx, horizon, w * 0.6);
-      glow.addColorStop(0, `rgba(167, 139, 250, ${0.4 * level})`);
-      glow.addColorStop(0.35, `rgba(124, 58, 237, ${0.16 * level})`);
-      glow.addColorStop(1, 'rgba(124, 58, 237, 0)');
-      ctx.fillStyle = glow;
-      ctx.fillRect(0, 0, w, h);
-
-      const flow = t * 0.9;
-      const mR = narrow ? 110 : 180;
-
-      for (let r = rows - 1; r >= 0; r--) {
-        const z = NEAR + (FAR - NEAR) * Math.pow(r / (rows - 1), 1.6);
-        const depth = Math.min(1, (FAR - z) / (FAR * 0.55)) * Math.min(1, (z - NEAR) / 0.6 + 0.2);
-        const zw = z + flow;
-        for (let c = 0; c < cols; c++) {
-          const u = c / (cols - 1) - 0.5;
-          const x = u * (2.2 + z * 1.25);
-          let y =
-            0.46 * Math.sin(x * 0.55 + zw * 0.42 - t * 0.3) * Math.cos(zw * 0.55 - x * 0.2) +
-            0.2 * Math.sin((x - zw) * 1.1 + t * 0.9) +
-            0.07 * Math.sin(x * 2.3 + zw * 1.9);
-
-          let sx = cx + (x / z) * f;
-          let sy = horizon + ((camH - y) / z) * f * 0.62;
-          if (sx < -10 || sx > w + 10 || sy > h + 10) continue;
-
-          const d = Math.hypot(sx - mouse.x, sy - mouse.y);
-          const lift = d < mR ? Math.pow(1 - d / mR, 2) : 0;
-          if (lift > 0) {
-            y += lift * (0.55 + 0.15 * Math.sin(d * 0.06 - t * 5));
-            sy = horizon + ((camH - y) / z) * f * 0.62;
-            sx += ((sx - mouse.x) / (d || 1)) * lift * 10;
+      // Sample the terrain on the grid; it drifts with scroll at 0.15x.
+      const s = 1 / (narrow ? 200 : 260);
+      const off = scroll * 0.15;
+      for (let j = 0; j < ny; j++) {
+        const py = j * cs;
+        const Y = (py + off) * s;
+        for (let i = 0; i < nx; i++) {
+          const px = i * cs;
+          const X = px * s;
+          let v =
+            0.55 * Math.sin(X * 1.3 + t * 0.11 + Math.sin(Y * 0.9 - t * 0.07) * 1.4) * Math.cos(Y * 1.1 - t * 0.09) +
+            0.3 * Math.sin((X + Y) * 2.1 - t * 0.15 + Math.cos(X * 1.7) * 0.8) +
+            0.15 * Math.sin(X * 3.7 - Y * 2.9 + t * 0.2);
+          if (mouse.a > 0.01) {
+            const dx = px - mouse.x, dy = py - mouse.y;
+            v += 1.05 * mouse.a * Math.exp(-(dx * dx + dy * dy) / r2);
           }
-
-          const k = Math.min(1, Math.max(0, (y + 0.35) / 0.95 + lift * 0.6));
-          // Keep the sea calmer behind the hero copy on wide screens.
-          const side = narrow ? 1 : 0.55 + 0.45 * Math.min(1, Math.max(0, (sx / w - 0.18) / 0.4));
-          const a = depth * (0.32 + 0.9 * k * k) * level * (side * hero + (1 - hero));
-          if (a < 0.02) continue;
-
-          const s = Math.max(0.8, (4.2 / z) * (0.6 + 0.8 * k));
-          ctx.globalAlpha = Math.min(1, a);
-          ctx.fillStyle = COLORS[Math.min(4, Math.floor(k * 4.2))];
-          ctx.fillRect(sx - s / 2, sy - s / 2, s, s);
+          grid[j * nx + i] = v;
         }
       }
+
+      ctx.clearRect(0, 0, w, h);
+      ctx.lineJoin = 'round';
+
+      const paths: Path2D[] = [];
+      for (let l = 0; l < LEVELS.length; l++) {
+        const iso = LEVELS[l];
+        const st = STYLES[l];
+        const path = new Path2D();
+        for (let j = 0; j < ny - 1; j++) {
+          for (let i = 0; i < nx - 1; i++) {
+            const a = grid[j * nx + i], b = grid[j * nx + i + 1];
+            const c = grid[(j + 1) * nx + i + 1], d = grid[(j + 1) * nx + i];
+            const segs = CASES[(+(a > iso) << 3) | (+(b > iso) << 2) | (+(c > iso) << 1) | +(d > iso)];
+            if (!segs.length) continue;
+            const x0 = i * cs, y0 = j * cs;
+            for (let k = 0; k < segs.length; k++) {
+              const e = segs[k];
+              let px: number, py: number;
+              if (e === 0) { px = x0 + ((iso - a) / (b - a)) * cs; py = y0; }
+              else if (e === 1) { px = x0 + cs; py = y0 + ((iso - b) / (c - b)) * cs; }
+              else if (e === 2) { px = x0 + ((iso - d) / (c - d)) * cs; py = y0 + cs; }
+              else { px = x0; py = y0 + ((iso - a) / (d - a)) * cs; }
+              if (k % 2 === 0) path.moveTo(px, py);
+              else path.lineTo(px, py);
+            }
+          }
+        }
+        paths.push(path);
+        // Every fourth line is an index contour, heavier like on a printed survey map.
+        ctx.lineWidth = st.index ? 1.25 : 0.75;
+        ctx.globalAlpha = Math.min(1, st.alpha * (st.index ? 1.6 : 1) * level);
+        ctx.strokeStyle = st.color;
+        ctx.stroke(path);
+      }
       ctx.globalAlpha = 1;
+
+      // Gold light: the same contours re-stroked thick and bright on a side layer, shown
+      // only through a mask made of a slow diagonal sweep plus a lamp following the cursor.
+      const sweeping = !still;
+      if (sweeping || mouse.a > 0.01) {
+        mctx.clearRect(0, 0, w, h);
+        if (sweeping) {
+          const p = ((t / 7) % 1) * (w + 800) - 400;
+          const sweep = mctx.createLinearGradient(p - 220, -90, p + 220, 90);
+          sweep.addColorStop(0, 'rgba(0, 0, 0, 0)');
+          sweep.addColorStop(0.5, `rgba(0, 0, 0, ${level})`);
+          sweep.addColorStop(1, 'rgba(0, 0, 0, 0)');
+          mctx.fillStyle = sweep;
+          mctx.fillRect(0, 0, w, h);
+        }
+        if (mouse.a > 0.01) {
+          const lamp = mctx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, narrow ? 160 : 240);
+          lamp.addColorStop(0, `rgba(0, 0, 0, ${mouse.a})`);
+          lamp.addColorStop(1, 'rgba(0, 0, 0, 0)');
+          mctx.fillStyle = lamp;
+          mctx.fillRect(0, 0, w, h);
+        }
+
+        hctx.globalCompositeOperation = 'source-over';
+        hctx.clearRect(0, 0, w, h);
+        hctx.lineJoin = 'round';
+        hctx.strokeStyle = '#ffe2a6';
+        for (let l = 0; l < paths.length; l++) {
+          hctx.lineWidth = STYLES[l].index ? 2.2 : 1.4;
+          hctx.globalAlpha = 0.45 + 0.55 * (l / (paths.length - 1));
+          hctx.stroke(paths[l]);
+        }
+        hctx.globalAlpha = 1;
+        hctx.globalCompositeOperation = 'destination-in';
+        hctx.drawImage(mask, 0, 0, w, h);
+        ctx.drawImage(glow, 0, 0, w, h);
+      }
+
+      // Keep the map quieter behind the hero copy on wide screens.
+      if (!narrow && hero > 0) {
+        const fade = ctx.createLinearGradient(0, 0, w * 0.62, 0);
+        fade.addColorStop(0, `rgba(0, 0, 0, ${0.6 * hero})`);
+        fade.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.fillStyle = fade;
+        ctx.fillRect(0, 0, w, h);
+        ctx.globalCompositeOperation = 'source-over';
+      }
+
       if (!still) raf = requestAnimationFrame(draw);
     };
     raf = requestAnimationFrame(draw);

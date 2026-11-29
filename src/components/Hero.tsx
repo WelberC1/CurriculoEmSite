@@ -40,7 +40,12 @@ export function Hero() {
 
         <div className="hero__body">
           <p className="hero__role">
-            {profile.role} <span aria-hidden="true">/</span> .NET &amp; C#
+            {[profile.role, ...profile.stack].map((part, i) => (
+              <Fragment key={part}>
+                {i > 0 && <> <span className="hero__sep" aria-hidden="true">/</span> </>}
+                {i > 0 ? <span className="hero__part">{part}</span> : part}
+              </Fragment>
+            ))}
           </p>
           <p className="hero__lead">{profile.lead}</p>
 

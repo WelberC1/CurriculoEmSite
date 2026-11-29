@@ -5,7 +5,8 @@ export const profile = {
   firstName: 'Welber Caetano',
   lastName: 'Santos',
   role: 'Desenvolvedor de Software Pleno',
-  lead: 'Cerca de 3 anos de experiência em .NET e C#. Desenvolvo aplicações web, sistemas desktop, APIs REST e automações, além de integrações com APIs, arquivos e ERPs como SAP e Protheus.',
+  stack: ['.NET & C#', 'React & TypeScript'],
+  lead: 'Cerca de 3 anos de experiência em .NET e C#, com front-end em React e TypeScript. Desenvolvo aplicações web, sistemas desktop, APIs REST e automações, além de integrações com APIs, arquivos e ERPs como SAP e Protheus.',
   email: 'welbercaetanos1@gmail.com',
   linkedin: 'https://www.linkedin.com/in/welber-caetano/',
   linkedinLabel: 'linkedin.com/in/welber-caetano',
@@ -21,15 +22,25 @@ export const heroFacts = [
 
 export const about = {
   paragraphs: [
-    'Desenvolvo sistemas de ponta a ponta: aplicações web em ASP.NET Core e Razor Pages, sistemas desktop em Windows Forms e Avalonia UI, APIs REST em .NET 8+ e automações de processos. No dia a dia trabalho com C#, Python, JavaScript, SQL e VBA.',
+    'Desenvolvo sistemas de ponta a ponta: aplicações web em ASP.NET Core e Razor Pages, sistemas desktop em Windows Forms e Avalonia UI, APIs REST em .NET 8+ e automações de processos. No dia a dia trabalho com C#, Python, JavaScript, SQL e VBA, e nos projetos mais recentes o front-end é em React com TypeScript.',
     'Atuo no ciclo completo, do levantamento de requisitos e da modelagem de dados em SQL Server e PostgreSQL ao deploy automatizado por CI/CD no Azure DevOps, incluindo relatórios com KPIs para a gestão.',
     'Também integro sistemas: consumo APIs governamentais e bancárias, gero arquivos em layout fechado (JSON, XML, TXT e Excel) que os clientes usam nos próprios ERPs, como SAP e Protheus, e automatizo rotinas com Selenium, OCR (Azure Document Intelligence) e macros VBA.',
   ],
 } as const;
 
-export type CaseIcon = 'portal' | 'laptop' | 'bank' | 'file' | 'ocr' | 'automation';
+export type CaseIcon = 'exchange' | 'portal' | 'laptop' | 'bank' | 'file' | 'ocr' | 'automation';
 
 export const cases: { icon: CaseIcon; title: string; problem: string; solution: string; result: string; stack: string[] }[] = [
+  {
+    icon: 'exchange',
+    title: 'Integração entre sistemas',
+    problem:
+      'A empresa troca dados com órgãos do governo, com bancos, com os clientes e entre os próprios sistemas internos, e cada uma dessas trocas precisa de uma integração.',
+    solution:
+      'Consumo APIs governamentais, bancárias e, quando o cliente tem, a API do próprio cliente. Desenvolvo APIs REST em .NET 8+ que servem dados aos sistemas internos e a clientes externos. Também desenvolvi a ferramenta que gera os arquivos em layout fechado (JSON, XML, TXT e Excel) que os clientes integram nos próprios ERPs, como SAP e Protheus. Quando o ERP já tem um layout padrão, replico as regras dele no programa que emite o arquivo.',
+    result: 'Os sistemas internos, os bancos, os órgãos do governo e os clientes trocam dados pelas integrações que desenvolvi.',
+    stack: ['C#', '.NET 8+', 'APIs REST', 'APIs governamentais', 'APIs bancárias', 'APIs de clientes', 'JSON', 'XML', 'TXT', 'Excel', 'SAP', 'Protheus'],
+  },
   {
     icon: 'portal',
     title: 'Portal do cliente e intranet',
@@ -62,16 +73,6 @@ export const cases: { icon: CaseIcon; title: string; problem: string; solution: 
   },
 
   {
-    icon: 'file',
-    title: 'Arquivos para emissão de nota fiscal',
-    problem:
-      'Cada cliente precisava dos dados em um formato e um layout diferentes para emitir a nota fiscal no ERP dele.',
-    solution:
-      'Desenvolvi soluções para a emissão de arquivos personalizados para cada layout aceito pelo ERP do cliente, em vários formatos distintos, como JSON, XML, TXT e Excel. O cliente recebe este arquivo e integra ele no seu ERP como SAP e Protheus.',
-    result: 'Um sistema atende clientes com ERPs e layouts diferentes, sem versão separada para cada um.',
-    stack: ['C#', 'ASP.NET Core', 'VBA', 'SAP', 'Protheus', 'XML', 'JSON', 'TXT'],
-  },
-  {
     icon: 'ocr',
     title: 'Leitura de documentos com OCR',
     problem:
@@ -99,7 +100,7 @@ export const workAreas: { icon: WorkIcon; title: string; text: string }[] = [
   {
     icon: 'web',
     title: 'Aplicações web',
-    text: 'Sistemas web em ASP.NET Core, Razor Pages e JavaScript, com APIs REST em .NET 8+ por trás.',
+    text: 'Sistemas web em ASP.NET Core e Razor Pages, e front-ends em React com TypeScript, com APIs REST em .NET 8+ por trás.',
   },
   {
     icon: 'desktop',
@@ -139,12 +140,36 @@ export type Project = {
   repo: string;
   repoLabel: string;
   secondaryRepo?: { url: string; label: string };
+  site?: string;
   kind: ProjectStatus;
   kindLabel: string;
   languages: { name: string; bytes: number }[];
 };
 
 export const featuredProjects: Project[] = [
+  {
+    name: 'Brasil Medido',
+    tagline: 'Atlas dos indicadores oficiais do IBGE, por estado e por município',
+    description:
+      'Um mapa do Brasil com 16 indicadores oficiais do IBGE, todos por estado e seis deles em cada um dos 5.570 municípios. Cada estado é pintado em relação ao valor nacional, clicar nele abre os municípios, e uma cidade abre a ficha com o retrato do Censo 2022. Os dados vêm da API do SIDRA por um ETL em .NET que roda todo mês no GitHub Actions; o site é estático, sem servidor.',
+    highlights: [
+      'ETL em .NET 10 que baixa as tabelas do SIDRA, valida e grava os dados em JSON para o site',
+      'Mapa em d3-geo com zoom do país para o estado e do estado para os municípios',
+      'Busca por qualquer município, e o endereço da página guarda a visão atual para compartilhar',
+      'GitHub Actions atualiza os dados todo mês e publica no GitHub Pages, com modo noturno e versão de celular',
+    ],
+    stack: ['C#', '.NET 10', 'React', 'TypeScript', 'Tailwind', 'd3-geo', 'GitHub Actions'],
+    repo: 'https://github.com/WelberC1/BrasilMedido',
+    repoLabel: 'BrasilMedido',
+    site: 'https://welberc1.github.io/BrasilMedido/',
+    kind: 'web',
+    kindLabel: 'Site + ETL',
+    languages: [
+      { name: 'TypeScript', bytes: 131001 },
+      { name: 'C#', bytes: 32302 },
+      { name: 'Python', bytes: 4977 },
+    ],
+  },
   {
     name: 'Trilha da Multiplicação',
     tagline: 'Aplicação desktop gamificada para o ensino da multiplicação',
@@ -294,6 +319,7 @@ export const education = [
   {
     course: 'Pós-graduação Lato Sensu, Especialização em Computação Aplicada a Sistemas',
     school: 'Instituto Federal de Educação, Ciência e Tecnologia de São Paulo — IFSP',
+    logo: `${base}logos/ifsp.svg`,
     period: '2026 — Atual',
     current: true,
     notes: [],
@@ -301,6 +327,7 @@ export const education = [
   {
     course: 'Tecnólogo em Análise e Desenvolvimento de Sistemas',
     school: 'FATEC Guarulhos',
+    logo: `${base}logos/fatec.svg`,
     period: '2021 — 2024',
     current: false,
     notes: [
@@ -324,5 +351,6 @@ export const navSections = [
   { id: 'projetos', label: 'Projetos' },
   { id: 'skills', label: 'Stack' },
   { id: 'experiencia', label: 'Experiência' },
+  { id: 'formacao', label: 'Formação' },
   { id: 'contato', label: 'Contato' },
 ] as const;

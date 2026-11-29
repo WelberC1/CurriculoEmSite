@@ -20,7 +20,7 @@
   right: 0;
   bottom: -1px;
   height: 1px;
-  background: linear-gradient(90deg, transparent, var(--lav-bright), transparent);
+  background: linear-gradient(90deg, transparent, var(--accent-bright), transparent);
   transform: scaleX(0);
   transition: transform 700ms var(--ease);
 }
@@ -43,7 +43,7 @@
 }
 
 .skills__glyph {
-  color: var(--lav);
+  color: var(--accent-soft);
 }
 
 .skills__row ul {

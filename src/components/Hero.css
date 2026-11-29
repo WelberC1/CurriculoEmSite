@@ -27,7 +27,7 @@
 }
 
 .hero__last {
-  color: var(--lav);
+  color: var(--accent-soft);
   font-weight: 400;
 }
 
@@ -74,9 +74,13 @@
   letter-spacing: -0.015em;
 }
 
-.hero__role span {
+.hero__sep {
   color: var(--fg-subtle);
-  margin-inline: 0.2em;
+  margin-inline: 0.05em;
+}
+
+.hero__part {
+  white-space: nowrap;
 }
 
 .hero__lead {
@@ -151,5 +155,28 @@
 @media (max-width: 420px) {
   .hero__cue span {
     display: none;
+  }
+}
+
+/* After the letters land, a gold shine travels through the surname, letter by letter. */
+.hero__last .ignite__ch {
+  animation:
+    ignite 1.4s var(--ease) both,
+    shine 4.5s var(--ease-io) infinite;
+  animation-delay:
+    calc(220ms + var(--i) * 38ms),
+    calc(2s + var(--i) * 90ms);
+}
+
+@keyframes shine {
+  0%,
+  40%,
+  100% {
+    color: var(--accent-soft);
+    text-shadow: none;
+  }
+  20% {
+    color: var(--accent-bright);
+    text-shadow: 0 0 28px rgba(245, 165, 74, 0.55);
   }
 }

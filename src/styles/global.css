@@ -2,23 +2,23 @@
 @import '@fontsource-variable/geist-mono';
 
 :root {
-  --bg: #050308;
-  --bg-raised: #0b0712;
+  --bg: #080705;
+  --bg-raised: #100d09;
 
   --line: rgba(255, 255, 255, 0.08);
   --line-strong: rgba(255, 255, 255, 0.16);
   --line-faint: rgba(255, 255, 255, 0.05);
 
-  --fg: #f4f2fa;
-  --fg-muted: #aaa4be;
-  --fg-subtle: #827b98;
+  --fg: #f6f2ea;
+  --fg-muted: #b3aa9a;
+  --fg-subtle: #877e6f;
 
-  --violet: #7c3aed;
-  --violet-hover: #8b5cf6;
-  --lav: #a78bfa;
-  --lav-bright: #c4b5fd;
-  --violet-wash: rgba(124, 58, 237, 0.12);
-  --violet-line: rgba(167, 139, 250, 0.3);
+  --accent: #ea7a12;
+  --accent-hover: #f28c28;
+  --accent-soft: #f5a54a;
+  --accent-bright: #fcd38a;
+  --accent-wash: rgba(234, 122, 18, 0.12);
+  --accent-line: rgba(245, 165, 74, 0.3);
 
   --font-sans: 'Geist Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'Geist Mono Variable', ui-monospace, 'SFMono-Regular', 'Cascadia Mono', monospace;
@@ -36,7 +36,7 @@
   --dur: 260ms;
 
   color-scheme: dark;
-  accent-color: var(--violet);
+  accent-color: var(--accent);
 }
 
 *,
@@ -107,12 +107,12 @@ p {
 }
 
 ::selection {
-  background: rgba(124, 58, 237, 0.55);
-  color: #fff;
+  background: var(--accent-bright);
+  color: var(--bg);
 }
 
 :root {
-  scrollbar-color: rgba(167, 139, 250, 0.28) var(--bg);
+  scrollbar-color: rgba(245, 165, 74, 0.28) var(--bg);
   scrollbar-width: thin;
 }
 
@@ -125,17 +125,17 @@ p {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(167, 139, 250, 0.22);
+  background: rgba(245, 165, 74, 0.22);
   border: 3px solid var(--bg);
   border-radius: 99px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(167, 139, 250, 0.5);
+  background: rgba(245, 165, 74, 0.5);
 }
 
 :focus-visible {
-  outline: 2px solid var(--lav);
+  outline: 2px solid var(--accent-soft);
   outline-offset: 3px;
   border-radius: var(--radius-sm);
 }
@@ -184,8 +184,8 @@ p {
   left: 0.5rem;
   z-index: 100;
   padding: 0.6rem 1rem;
-  background: var(--violet);
-  color: #fff;
+  background: var(--accent);
+  color: var(--bg);
   border-radius: var(--radius-sm);
   font-size: 0.875rem;
   transform: translateY(-200%);
@@ -224,13 +224,13 @@ p {
 }
 
 .btn--primary {
-  background: var(--fg);
-  color: #0b0712;
+  background: var(--accent-soft);
+  color: var(--bg-raised);
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.5), 0 8px 20px -8px rgba(0, 0, 0, 0.8);
 }
 
 .btn--primary:hover {
-  background: #fff;
+  background: var(--accent-bright);
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5), 0 12px 28px -10px rgba(0, 0, 0, 0.9);
 }
 
@@ -294,8 +294,8 @@ p {
 }
 
 .tag:hover {
-  color: var(--lav-bright);
-  border-color: var(--violet-line);
+  color: var(--accent-bright);
+  border-color: var(--accent-line);
 }
 
 /* Reveal: a blur settle the first time a block enters the viewport. */
@@ -337,4 +337,26 @@ p {
     filter: none !important;
     transform: none !important;
   }
+}
+
+/* Gold accents: a rule that draws itself under each section title on reveal. */
+.section__title::after,
+.contact__title::after {
+  content: '';
+  display: block;
+  width: 0;
+  height: 3px;
+  margin-top: 0.3em;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-bright));
+  transition: width 1.2s var(--ease) 0.35s;
+}
+
+.contact__title::after {
+  margin-inline: auto;
+}
+
+[data-reveal='shown'] .section__title::after,
+.contact__title[data-reveal='shown']::after {
+  width: 1.4em;
 }

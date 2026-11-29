@@ -39,6 +39,12 @@ function FeaturedProject({ project }: { project: Project }) {
         <p className="project__tagline">{project.tagline}</p>
         <p className="project__desc">{project.description}</p>
         <div className="project__links">
+          {project.site && (
+            <a className="btn btn--primary btn--sm" href={project.site} target="_blank" rel="noreferrer noopener">
+              Abrir o site
+              <IconArrowUpRight size={13} />
+            </a>
+          )}
           {repos.map((repo) => (
             <a key={repo.url} className="btn btn--ghost btn--sm" href={repo.url} target="_blank" rel="noreferrer noopener">
               <IconGithub size={15} />

@@ -13,8 +13,8 @@
   padding: clamp(1.5rem, 4vw, 3.5rem);
   border-radius: var(--radius-lg);
   background:
-    radial-gradient(28rem circle at var(--mx) var(--my), rgba(124, 58, 237, 0.13), transparent 60%),
-    rgba(11, 7, 18, 0.78);
+    radial-gradient(28rem circle at var(--mx) var(--my), rgba(234, 122, 18, 0.2), transparent 60%),
+    rgba(16, 13, 9, 0.78);
   backdrop-filter: blur(18px);
   isolation: isolate;
 }
@@ -28,7 +28,7 @@
   padding: 1px;
   border-radius: inherit;
   background:
-    radial-gradient(22rem circle at var(--mx) var(--my), rgba(196, 181, 253, 0.65), transparent 55%),
+    radial-gradient(22rem circle at var(--mx) var(--my), rgba(252, 211, 138, 0.65), transparent 55%),
     var(--line);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
@@ -38,7 +38,7 @@
 
 .project__kind {
   gap: 0.4rem;
-  color: var(--lav-bright);
+  color: var(--accent-bright);
 }
 
 .project h3 {
@@ -100,7 +100,7 @@
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: var(--lav);
+  background: var(--accent-soft);
 }
 
 .project__stack {
@@ -122,7 +122,7 @@
 
 .langs__bar span {
   border-radius: 99px;
-  background: linear-gradient(90deg, var(--violet), var(--lav-bright));
+  background: linear-gradient(90deg, var(--accent), var(--accent-bright));
 }
 
 .langs__legend {
@@ -178,13 +178,13 @@
 }
 
 .others a:hover .icon {
-  color: var(--lav-bright);
+  color: var(--accent-bright);
   transform: translate(2px, -2px);
 }
 
 @media (max-width: 899px) {
   .project {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

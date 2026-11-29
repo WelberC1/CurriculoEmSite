@@ -1,5 +1,5 @@
 import { certifications, education } from '../data/content';
-import { IconBadge, IconCap } from './Icons';
+import { IconBadge } from './Icons';
 import './Education.css';
 
 export function Education() {
@@ -14,8 +14,8 @@ export function Education() {
           <ol className="degrees">
             {education.map((item) => (
               <li key={item.course} className="degree" data-reveal="hidden">
-                <span className="degree__glyph" aria-hidden="true">
-                  <IconCap size={20} />
+                <span className="degree__logo">
+                  <img src={item.logo} alt="" width={96} height={56} loading="lazy" />
                 </span>
                 <div>
                   <p className="degree__period mono">

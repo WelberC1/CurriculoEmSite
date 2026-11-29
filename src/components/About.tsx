@@ -9,7 +9,7 @@ export function About() {
       <div className="container about__grid">
         <div className="about__lead">
           <figure className="about__portrait" data-reveal="hidden">
-            <img src={profile.avatar} width={320} height={320} alt={`Retrato de ${profile.name}`} loading="lazy" />
+            <img src={profile.avatar} width={460} height={460} alt={`Retrato de ${profile.name}`} loading="lazy" />
           </figure>
           <h2 className="section__title" data-reveal="hidden">
             Sobre mim

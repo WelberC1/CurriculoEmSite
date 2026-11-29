@@ -3,7 +3,7 @@
   grid-template-columns: minmax(15rem, 0.8fr) minmax(0, 2fr);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
-  background: rgba(11, 7, 18, 0.72);
+  background: rgba(16, 13, 9, 0.72);
   backdrop-filter: blur(18px);
   box-shadow: 0 30px 80px -40px rgba(0, 0, 0, 0.9);
   overflow: hidden;
@@ -36,7 +36,7 @@
 
 .cases__tab[aria-selected='true'] {
   color: var(--fg);
-  background: rgba(124, 58, 237, 0.14);
+  background: rgba(234, 122, 18, 0.14);
 }
 
 .cases__tab-glyph {
@@ -51,9 +51,9 @@
 }
 
 .cases__tab[aria-selected='true'] .cases__tab-glyph {
-  color: var(--lav-bright);
-  border-color: var(--violet-line);
-  box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.12);
+  color: var(--accent-bright);
+  border-color: var(--accent-line);
+  box-shadow: 0 0 0 4px rgba(234, 122, 18, 0.12);
 }
 
 .cases__panel {
@@ -92,7 +92,7 @@
 }
 
 .cases__path::after {
-  background: linear-gradient(to bottom, transparent, var(--lav-bright) 50%, transparent);
+  background: linear-gradient(to bottom, transparent, var(--accent-bright) 50%, transparent);
   height: 5rem;
   bottom: auto;
   animation: pulse-down 2.6s var(--ease-io) 300ms infinite;
@@ -134,15 +134,15 @@
 }
 
 .cases__step--result::before {
-  background: var(--lav-bright);
-  border-color: var(--lav-bright);
-  box-shadow: 0 0 0 4px rgba(167, 139, 250, 0.18);
+  background: var(--accent-bright);
+  border-color: var(--accent-bright);
+  box-shadow: 0 0 0 4px rgba(245, 165, 74, 0.18);
 }
 
 .cases__label {
   display: block;
   margin-bottom: 0.35rem;
-  color: var(--lav);
+  color: var(--accent-soft);
   font-size: 0.8125rem;
   font-weight: 500;
 }
@@ -178,7 +178,7 @@
 
 @media (max-width: 899px) {
   .cases__explorer {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .cases__tabs {

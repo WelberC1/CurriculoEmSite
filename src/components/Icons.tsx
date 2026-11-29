@@ -275,15 +275,6 @@ function IconLaptop(props: IconProps) {
   );
 }
 
-function IconCap(props: IconProps) {
-  return (
-    <Svg {...props}>
-      <path {...s} d="M12 4.25 21.25 8.5 12 12.75 2.75 8.5 12 4.25Z" />
-      <path {...s} d="M6.5 10.75v4.5c0 1.52 2.46 2.75 5.5 2.75s5.5-1.23 5.5-2.75v-4.5" />
-      <path {...s} d="M20.5 9v5.25" />
-    </Svg>
-  );
-}
 
 function IconBadge(props: IconProps) {
   return (
@@ -304,7 +295,7 @@ function IconBriefcase(props: IconProps) {
   );
 }
 
-export { IconCap, IconBadge, IconBriefcase };
+export { IconBadge, IconBriefcase };
 
 const workIcons: Record<WorkIcon, (p: IconProps) => React.JSX.Element> = {
   web: IconFrontend,
@@ -316,6 +307,7 @@ const workIcons: Record<WorkIcon, (p: IconProps) => React.JSX.Element> = {
 };
 
 const caseIcons: Record<CaseIcon, (p: IconProps) => React.JSX.Element> = {
+  exchange: IconExchange,
   portal: IconPortal,
   laptop: IconLaptop,
   bank: IconBank,
@@ -361,14 +353,14 @@ export function Monogram({ size = 28 }: { size?: number }) {
         width="30.5"
         height="30.5"
         rx="8"
-        fill="#0c0c12"
+        fill="#100d09"
         stroke="rgba(255,255,255,0.14)"
         strokeWidth="1.5"
       />
       <path
         d="M7.5 10.5 11.4 21.5 16 13.4 20.6 21.5 24.5 10.5"
         fill="none"
-        stroke="#a78bfa"
+        stroke="#f5a54a"
         strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"

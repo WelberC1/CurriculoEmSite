@@ -26,13 +26,13 @@
 }
 
 .timeline__item.is-current::before {
-  background: var(--lav-bright);
-  border-color: var(--lav-bright);
-  box-shadow: 0 0 0 5px rgba(167, 139, 250, 0.16);
+  background: var(--accent-bright);
+  border-color: var(--accent-bright);
+  box-shadow: 0 0 0 5px rgba(245, 165, 74, 0.16);
 }
 
 .timeline__period {
-  color: var(--lav);
+  color: var(--accent-soft);
   font-size: 0.8125rem;
 }
 
