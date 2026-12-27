@@ -353,15 +353,6 @@ export function IconTheme(props: IconProps) {
   );
 }
 
-export function Monogram({ size = 28 }: { size?: number }) {
-  return (
-    <svg className="monogram" width={size} height={size} viewBox="0 0 32 32" aria-hidden="true">
-      <rect width="32" height="32" rx="7" />
-      <path d="M7 10.5 11.2 21.5 16 13.2 20.8 21.5 25 10.5" />
-    </svg>
-  );
-}
-
 export function StepGlyph({ icon }: { icon: FlowStep['icon'] }) {
   if (icon === 'api') return <IconApi size={22} />;
   if (icon === 'database') return <SkillGlyph name="database" size={22} />;

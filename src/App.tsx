@@ -1,5 +1,5 @@
 import { Contact, Education, Experience, Skills } from './components/Career';
-import { IconTheme, Monogram } from './components/Icons';
+import { IconTheme } from './components/Icons';
 import { About, Hero, Stops } from './components/Intro';
 import { LogoSprite, Marquee } from './components/Tech';
 import { Cases, Projects } from './components/Work';
@@ -17,7 +17,6 @@ export function App() {
         <div className="progress" aria-hidden="true" />
         <div className="container">
           <a className="header__brand" href="#topo">
-            <Monogram size={30} />
             {profile.name}
           </a>
           <nav aria-label="Seções">

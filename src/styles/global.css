@@ -120,8 +120,6 @@ main > .section, .contact { content-visibility: auto; contain-intrinsic-size: au
 .header { position: sticky; top: 0; z-index: 2; background: var(--ground); border-bottom: 1px solid var(--line); }
 .header .container { display: flex; align-items: center; gap: 1.25rem; min-height: 3.75rem; }
 .header__brand { display: inline-flex; align-items: center; gap: 0.65rem; min-height: 2.75rem; margin-right: auto; font-weight: 600; letter-spacing: -0.01em; text-decoration: none; }
-.monogram rect { fill: var(--action); }
-.monogram path { fill: none; stroke: var(--on-action); stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
 .header nav { display: none; }
 .header ul { display: flex; gap: 1.35rem; }
 .header li a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--muted); font-size: 0.9375rem; text-decoration: none; }
