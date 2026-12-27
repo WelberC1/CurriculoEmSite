@@ -1,12 +1,16 @@
-import { defineConfig } from 'vite'
-import react from '@vitejs/plugin-react'
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { defineConfig } from 'vite';
+import { App } from './src/App';
 
 export default defineConfig({
-  plugins: [react()],
-  base: '/',
-  build: {
-    target: 'es2020',
-    cssCodeSplit: false,
-    assetsInlineLimit: 2048,
-  },
-})
+  plugins: [
+    {
+      name: 'prerender',
+      transformIndexHtml: {
+        order: 'pre',
+        handler: (html) => html.replace('<!--app-->', () => renderToStaticMarkup(createElement(App))),
+      },
+    },
+  ],
+});

@@ -2,11 +2,11 @@
 
 Site pessoal de Welber Caetano Santos. Página única, estática, publicada no GitHub Pages.
 
-**https://welberc1.github.io/CurriculoEmSite/**
+**https://welberc.dev/**
 
 ## Stack
 
-React 19, TypeScript e Vite. CSS puro com custom properties, sem framework. Fontes auto-hospedadas. Sem backend e sem chamadas de API em runtime.
+React 19, TypeScript e Vite. O React roda só no build e gera o HTML pronto; o navegador recebe só o JavaScript da interação (`src/main.ts`) e da abertura em WebGL (`src/particles.ts`). CSS puro, fontes auto-hospedadas, sem backend.
 
 ## Rodando local
 

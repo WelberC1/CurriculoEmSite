@@ -1,4 +1,4 @@
-import type { CaseIcon, SkillIcon, WorkIcon } from '../data/content';
+import type { CaseIcon, SkillIcon, WorkIcon, FlowStep } from '../data/content';
 
 type IconProps = {
   size?: number;
@@ -344,27 +344,26 @@ export function SkillGlyph({ name, size = 17 }: { name: SkillIcon; size?: number
   return <Glyph size={size} />;
 }
 
+export function IconTheme(props: IconProps) {
+  return (
+    <Svg {...props}>
+      <circle {...s} cx="12" cy="12" r="8.25" />
+      <path fill="currentColor" d="M12 3.75a8.25 8.25 0 0 1 0 16.5Z" />
+    </Svg>
+  );
+}
+
 export function Monogram({ size = 28 }: { size?: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-      <rect
-        x="0.75"
-        y="0.75"
-        width="30.5"
-        height="30.5"
-        rx="8"
-        fill="#100d09"
-        stroke="rgba(255,255,255,0.14)"
-        strokeWidth="1.5"
-      />
-      <path
-        d="M7.5 10.5 11.4 21.5 16 13.4 20.6 21.5 24.5 10.5"
-        fill="none"
-        stroke="#f5a54a"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
+    <svg className="monogram" width={size} height={size} viewBox="0 0 32 32" aria-hidden="true">
+      <rect width="32" height="32" rx="7" />
+      <path d="M7 10.5 11.2 21.5 16 13.2 20.8 21.5 25 10.5" />
     </svg>
   );
+}
+
+export function StepGlyph({ icon }: { icon: FlowStep['icon'] }) {
+  if (icon === 'api') return <IconApi size={22} />;
+  if (icon === 'database') return <SkillGlyph name="database" size={22} />;
+  return <CaseGlyph name={icon} size={22} />;
 }

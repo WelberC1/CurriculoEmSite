@@ -3,63 +3,59 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#080705" />
-
-    <title>Welber Caetano Santos — Desenvolvedor .NET</title>
+    <title>Welber Caetano Santos | Desenvolvedor .NET Pleno</title>
     <meta
       name="description"
-      content="Desenvolvedor de software pleno em .NET e C#, com front-end em React e TypeScript: aplicações web, sistemas desktop, APIs REST, automações e integrações com APIs, arquivos e ERPs como SAP e Protheus."
+      content="Desenvolvedor de software pleno em .NET e C#, com React e TypeScript. Aplicações web, sistemas desktop, APIs REST, automações e integrações entre sistemas."
     />
-    <link rel="canonical" href="https://welberc1.github.io/CurriculoEmSite/" />
+    <link rel="canonical" href="https://welberc.dev/" />
+    <meta name="theme-color" content="#070b1c" />
+    <script>
+      document.documentElement.classList.add('js');
+      try {
+        const t = localStorage.getItem('tema');
+        if (t === 'light') document.documentElement.dataset.theme = t;
+      } catch {}
+    </script>
+    <link rel="preload" href="/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/archivo-largo.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/src/styles/global.css" />
+    <link rel="stylesheet" href="/src/styles/scenes.css" />
+    <noscript><style>.case[hidden] { display: grid }</style></noscript>
 
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="welberc.dev" />
     <meta property="og:locale" content="pt_BR" />
-    <meta property="og:url" content="https://welberc1.github.io/CurriculoEmSite/" />
-    <meta property="og:title" content="Welber Caetano Santos — Desenvolvedor .NET" />
-    <meta
-      property="og:description"
-      content="Desenvolvedor .NET, C#, React e TypeScript: aplicações web, sistemas desktop, APIs REST, automações e integrações. CI/CD em Azure."
-    />
-    <meta property="og:image" content="https://welberc1.github.io/CurriculoEmSite/avatar.jpg" />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:url" content="https://welberc.dev/" />
+    <meta property="og:title" content="Welber Caetano Santos | Desenvolvedor .NET Pleno" />
+    <meta property="og:description" content="Aplicações web, sistemas desktop, APIs REST, automações e integrações em .NET, C#, React e TypeScript." />
+    <meta property="og:image" content="https://welberc.dev/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Página inicial do portfólio de Welber Caetano Santos, com foto, descrição e um desenho feito de pontos de luz" />
+    <meta name="twitter:card" content="summary_large_image" />
 
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/avatar.jpg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "Person",
+        "@id": "https://welberc.dev/#welber",
         "name": "Welber Caetano Santos",
         "jobTitle": "Desenvolvedor de Software Pleno",
-        "email": "mailto:welbercaetanos1@gmail.com",
-        "url": "https://welberc1.github.io/CurriculoEmSite/",
-        "image": "https://welberc1.github.io/CurriculoEmSite/avatar.jpg",
-        "sameAs": [
-          "https://github.com/WelberC1",
-          "https://www.linkedin.com/in/welber-caetano/"
-        ],
-        "knowsLanguage": ["pt-BR", "en"],
-        "knowsAbout": [
-          "C#",
-          ".NET",
-          "ASP.NET Core",
-          "Entity Framework",
-          "SQL Server",
-          "Microsoft Azure",
-          "APIs REST",
-          "React",
-          "TypeScript"
-        ],
-        "alumniOf": {
-          "@type": "CollegeOrUniversity",
-          "name": "FATEC Guarulhos"
-        }
+        "url": "https://welberc.dev/",
+        "image": "https://welberc.dev/img/welber.webp",
+        "sameAs": ["https://github.com/WelberC1", "https://www.linkedin.com/in/welber-caetano/"],
+        "knowsLanguage": ["pt-BR", "en", "es"],
+        "knowsAbout": ["C#", ".NET", "ASP.NET Core", "Entity Framework", "SQL Server", "Microsoft Azure", "APIs REST", "React", "TypeScript"],
+        "alumniOf": { "@type": "CollegeOrUniversity", "name": "FATEC Guarulhos" }
       }
     </script>
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <!--app-->
+    <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

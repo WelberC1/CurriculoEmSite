@@ -1,18 +1,16 @@
-const base = import.meta.env.BASE_URL;
-
 export const profile = {
+  photo: '/img/welber.webp',
   name: 'Welber Caetano Santos',
   firstName: 'Welber Caetano',
   lastName: 'Santos',
   role: 'Desenvolvedor de Software Pleno',
   stack: ['.NET & C#', 'React & TypeScript'],
-  lead: 'Cerca de 3 anos de experiência em .NET e C#, com front-end em React e TypeScript. Desenvolvo aplicações web, sistemas desktop, APIs REST e automações, além de integrações com APIs, arquivos e ERPs como SAP e Protheus.',
+  lead: 'Cerca de 3 anos de experiência em .NET e C#, com front-end em React e TypeScript. Desenvolvo aplicações web, sistemas desktop, APIs REST e automações, além de integrações entre sistemas por APIs e arquivos.',
   email: 'welbercaetanos1@gmail.com',
   linkedin: 'https://www.linkedin.com/in/welber-caetano/',
   linkedinLabel: 'linkedin.com/in/welber-caetano',
   github: 'https://github.com/WelberC1',
   githubLabel: 'github.com/WelberC1',
-  avatar: `${base}avatar.jpg`,
 } as const;
 
 export const heroFacts = [
@@ -24,7 +22,7 @@ export const about = {
   paragraphs: [
     'Desenvolvo sistemas de ponta a ponta: aplicações web em ASP.NET Core e Razor Pages, sistemas desktop em Windows Forms e Avalonia UI, APIs REST em .NET 8+ e automações de processos. No dia a dia trabalho com C#, Python, JavaScript, SQL e VBA, e nos projetos mais recentes o front-end é em React com TypeScript.',
     'Atuo no ciclo completo, do levantamento de requisitos e da modelagem de dados em SQL Server e PostgreSQL ao deploy automatizado por CI/CD no Azure DevOps, incluindo relatórios com KPIs para a gestão.',
-    'Também integro sistemas: consumo APIs governamentais e bancárias, gero arquivos em layout fechado (JSON, XML, TXT e Excel) que os clientes usam nos próprios ERPs, como SAP e Protheus, e automatizo rotinas com Selenium, OCR (Azure Document Intelligence) e macros VBA.',
+    'Também integro sistemas: desenvolvo as nossas próprias APIs, consumo as de clientes, bancos, órgãos do governo e outros serviços, leio os arquivos que os clientes enviam e gero os arquivos no formato que cada um precisa (JSON, XML, TXT e Excel). Além disso, automatizo rotinas com Selenium, OCR (Azure Document Intelligence) e macros VBA.',
   ],
 } as const;
 
@@ -35,11 +33,11 @@ export const cases: { icon: CaseIcon; title: string; problem: string; solution: 
     icon: 'exchange',
     title: 'Integração entre sistemas',
     problem:
-      'A empresa troca dados com órgãos do governo, com bancos, com os clientes e entre os próprios sistemas internos, e cada uma dessas trocas precisa de uma integração.',
+      'A empresa troca dados o tempo todo com clientes, bancos, órgãos do governo e outros serviços, além dos próprios sistemas internos. Cada um tem a sua API, o seu arquivo e o seu formato.',
     solution:
-      'Consumo APIs governamentais, bancárias e, quando o cliente tem, a API do próprio cliente. Desenvolvo APIs REST em .NET 8+ que servem dados aos sistemas internos e a clientes externos. Também desenvolvi a ferramenta que gera os arquivos em layout fechado (JSON, XML, TXT e Excel) que os clientes integram nos próprios ERPs, como SAP e Protheus. Quando o ERP já tem um layout padrão, replico as regras dele no programa que emite o arquivo.',
-    result: 'Os sistemas internos, os bancos, os órgãos do governo e os clientes trocam dados pelas integrações que desenvolvi.',
-    stack: ['C#', '.NET 8+', 'APIs REST', 'APIs governamentais', 'APIs bancárias', 'APIs de clientes', 'JSON', 'XML', 'TXT', 'Excel', 'SAP', 'Protheus'],
+      'Desenvolvo as nossas próprias APIs REST em .NET 8+, que fornecem dados aos sistemas internos e a clientes, e as integrações que consomem as APIs de clientes, bancos, órgãos do governo e outros serviços. Quando a troca é por arquivo, faço os dois lados: a leitura do que o cliente envia e a geração do que ele precisa receber, em JSON, XML, TXT ou Excel, inclusive em layouts de ERPs como SAP e Protheus.',
+    result: 'Os dados entram e saem dos sistemas da empresa pelas integrações que desenvolvi, por API ou por arquivo.',
+    stack: ['C#', '.NET 8+', 'APIs REST próprias', 'APIs de clientes', 'APIs bancárias', 'APIs governamentais', 'Leitura de arquivos', 'Geração de arquivos', 'JSON', 'XML', 'TXT', 'Excel', 'SAP', 'Protheus'],
   },
   {
     icon: 'portal',
@@ -115,7 +113,7 @@ export const workAreas: { icon: WorkIcon; title: string; text: string }[] = [
   {
     icon: 'exchange',
     title: 'Integrações',
-    text: 'APIs governamentais e bancárias, troca de arquivos (JSON, XML, TXT, Excel) e ERPs como SAP e Protheus.',
+    text: 'APIs próprias, consumo de APIs de clientes, bancos, governo e outros serviços, e leitura e geração de arquivos.',
   },
   {
     icon: 'database',
@@ -142,8 +140,8 @@ export type Project = {
   secondaryRepo?: { url: string; label: string };
   site?: string;
   kind: ProjectStatus;
+  art: 'mapa' | 'trilha';
   kindLabel: string;
-  languages: { name: string; bytes: number }[];
 };
 
 export const featuredProjects: Project[] = [
@@ -163,12 +161,8 @@ export const featuredProjects: Project[] = [
     repoLabel: 'BrasilMedido',
     site: 'https://welberc1.github.io/BrasilMedido/',
     kind: 'web',
+    art: 'mapa',
     kindLabel: 'Site + ETL',
-    languages: [
-      { name: 'TypeScript', bytes: 131001 },
-      { name: 'C#', bytes: 32302 },
-      { name: 'Python', bytes: 4977 },
-    ],
   },
   {
     name: 'Trilha da Multiplicação',
@@ -189,39 +183,17 @@ export const featuredProjects: Project[] = [
       label: 'TrilhaDaMultiplicacaoAPI',
     },
     kind: 'desktop',
+    art: 'trilha',
     kindLabel: 'Desktop + API',
-    languages: [{ name: 'C#', bytes: 175154 }],
-  },
-  {
-    name: 'WorldExplorer',
-    tagline: 'Navegue pelos continentes, países e cidades do planeta',
-    description:
-      'Uma aplicação web em Razor Pages onde um único campo de busca cobre país, capital, região e cidade ao mesmo tempo. Cada resultado abre uma página com bandeira, população, moeda, idiomas, fuso horário e países vizinhos — e, para cidades, foto e resumo reais puxados da Wikipédia.',
-    highlights: [
-      'Dados reais buscados ao vivo de serviços públicos, sem chave de API e sem cadastro',
-      'Busca única resolvendo quatro tipos de entidade diferentes: país, capital, região e cidade',
-      'Páginas de detalhe com bandeira, população, moeda, idiomas, fuso horário e vizinhos',
-      'Front-end escrito à mão em HTML e CSS, sem framework de UI',
-    ],
-    stack: ['C#', '.NET 10', 'Razor Pages', 'HTML', 'CSS'],
-    repo: 'https://github.com/WelberC1/WorldExplorer',
-    repoLabel: 'WorldExplorer',
-    kind: 'web',
-    kindLabel: 'Aplicação web',
-    languages: [
-      { name: 'C#', bytes: 34786 },
-      { name: 'HTML', bytes: 25700 },
-      { name: 'CSS', bytes: 21575 },
-    ],
   },
 ];
 
 export const otherRepos = [
   {
-    name: 'PizzaSys',
-    description: 'Backend de pizzaria em Clean Architecture. Ainda na fase de proposta e arquitetura.',
+    name: 'ControleDeGastosAPI',
+    description: 'API REST de controle de gastos em ASP.NET Core e Entity Framework.',
     language: 'C#',
-    url: 'https://github.com/WelberC1/PizzaSys',
+    url: 'https://github.com/WelberC1/ControleDeGastosAPI',
   },
   {
     name: 'MinhaApiComSQLite',
@@ -288,15 +260,16 @@ export const experience = [
     role: 'Desenvolvedor .NET Pleno',
     company: 'J. Moraes Solução em Logística Internacional',
     location: 'São Paulo, SP',
-    period: '2024 — Atual',
+    period: '2024 até hoje',
     current: true,
     bullets: [
       'Desenvolvimento e manutenção de aplicações web em ASP.NET Core com Razor Pages e de APIs REST em .NET 8+ que servem dados aos sistemas internos e a clientes externos.',
       'Aplicações desktop em Windows Forms e Avalonia UI para a operação da empresa.',
       'Automação de processos com Selenium (C# e Python), OCR para extrair dados de PDFs e macros VBA em Excel.',
-      'Integração com APIs externas governamentais e bancárias para automação de processos operacionais e financeiros.',
+      'Integração com APIs de clientes, bancos, órgãos do governo e outros serviços para automação de processos operacionais e financeiros.',
+      'Leitura e processamento de arquivos enviados por clientes.',
       'Conciliação bancária automatizada consumindo APIs de bancos, substituindo a conferência manual de lançamentos.',
-      'Sistema que gera os arquivos em layout fechado — JSON, XML, TXT e Excel — usados pelos clientes para emitir nota fiscal em ERPs como SAP e Protheus.',
+      'Sistema que gera os arquivos em layout fechado (JSON, XML, TXT e Excel) usados pelos clientes para emitir nota fiscal em ERPs como SAP e Protheus.',
       'Relatórios com KPIs operacionais e financeiros usados como apoio à decisão pela gestão.',
       'Pipelines de CI/CD no Azure DevOps automatizando build e deploy, com infraestrutura em Azure.',
       'Modelagem e otimização da persistência em SQL Server e PostgreSQL com Entity Framework.',
@@ -306,7 +279,7 @@ export const experience = [
     role: 'Desenvolvedor .NET Júnior',
     company: 'FATEC Guarulhos',
     location: 'Guarulhos, SP',
-    period: '2022 — 2023',
+    period: '2022 a 2023',
     current: false,
     bullets: [
       'Liderança da equipe de desenvolvimento de uma aplicação desktop acadêmica em Windows Forms, definindo padrões de código, divisão de tarefas e prazos.',
@@ -318,17 +291,17 @@ export const experience = [
 export const education = [
   {
     course: 'Pós-graduação Lato Sensu, Especialização em Computação Aplicada a Sistemas',
-    school: 'Instituto Federal de Educação, Ciência e Tecnologia de São Paulo — IFSP',
-    logo: `${base}logos/ifsp.svg`,
-    period: '2026 — Atual',
+    school: 'Instituto Federal de Educação, Ciência e Tecnologia de São Paulo (IFSP)',
+    logo: '/logos/ifsp.svg',
+    period: '2026 até hoje',
     current: true,
     notes: [],
   },
   {
     course: 'Tecnólogo em Análise e Desenvolvimento de Sistemas',
     school: 'FATEC Guarulhos',
-    logo: `${base}logos/fatec.svg`,
-    period: '2021 — 2024',
+    logo: '/logos/fatec.svg',
+    period: '2021 a 2024',
     current: false,
     notes: [
       'TCC aprovado com nota máxima (10): aplicativo de apoio ao ensino de matemática para o Ensino Fundamental I.',
@@ -349,8 +322,121 @@ export const navSections = [
   { id: 'sobre', label: 'Sobre' },
   { id: 'casos', label: 'Casos' },
   { id: 'projetos', label: 'Projetos' },
-  { id: 'skills', label: 'Stack' },
+  { id: 'skills', label: 'Tecnologias' },
   { id: 'experiencia', label: 'Experiência' },
   { id: 'formacao', label: 'Formação' },
   { id: 'contato', label: 'Contato' },
 ] as const;
+
+export type FlowStep = { icon: CaseIcon | 'database' | 'api'; items: string[] };
+
+// Caminho dos dados em cada caso, em linguagem de quem não programa. A ordem segue `cases`.
+export const caseFlows: FlowStep[][] = [
+  [
+    { icon: 'bank', items: ['Clientes', 'Bancos', 'Governo', 'Outros serviços'] },
+    { icon: 'exchange', items: ['APIs', 'Arquivos'] },
+    { icon: 'api', items: ['Integrações que desenvolvo'] },
+    { icon: 'laptop', items: ['Sistemas internos', 'Portal', 'Clientes'] },
+  ],
+  [
+    { icon: 'database', items: ['Dados da empresa'] },
+    { icon: 'api', items: ['Sistema que desenvolvo'] },
+    { icon: 'portal', items: ['Portal do cliente', 'Intranet'] },
+  ],
+  [
+    { icon: 'laptop', items: ['Equipe da empresa'] },
+    { icon: 'automation', items: ['Programa no computador'] },
+    { icon: 'database', items: ['Banco de dados'] },
+  ],
+  [
+    { icon: 'bank', items: ['Lançamentos do banco'] },
+    { icon: 'exchange', items: ['Conciliação automática'] },
+    { icon: 'database', items: ['Base da empresa'] },
+  ],
+  [
+    { icon: 'file', items: ['Documento em PDF'] },
+    { icon: 'ocr', items: ['Leitura automática'] },
+    { icon: 'database', items: ['Dados no sistema'] },
+  ],
+  [
+    { icon: 'automation', items: ['Robô que desenvolvi'] },
+    { icon: 'portal', items: ['Sistemas de terceiros'] },
+  ],
+];
+
+// Painéis de "o que eu faço", na ordem das telas de src/components/Scenes.tsx. `say` é a frase em destaque.
+export const stops: { title: string; text: string; items?: string[]; note?: string; say: string; link: { label: string; href: string }; more?: { label: string; href: string } }[] = [
+  {
+    title: 'Faço sistemas diferentes trabalharem juntos',
+    text: 'Dados chegam e saem da empresa de muitos jeitos. Eu desenvolvo as duas pontas:',
+    items: [
+      'Nossas próprias APIs, usadas pelos sistemas internos e por clientes',
+      'Conexão com APIs de clientes, bancos, governo e outros serviços',
+      'Leitura dos arquivos que os clientes enviam',
+      'Geração de arquivos no formato que cada cliente precisa',
+    ],
+    say: 'Cada sistema fala uma língua. Eu faço todos se entenderem.',
+    link: { label: 'Ver este caso', href: '#caso-0' },
+  },
+  {
+    title: 'Desenvolvo o portal do cliente e a intranet',
+    text: 'São os sistemas web que os clientes e a equipe da empresa usam. Neles eu entrego:',
+    items: ['Telas de acompanhamento', 'Relatórios, indicadores e dashboards', 'As APIs em .NET que alimentam as telas'],
+    note: 'Telas ilustrativas, sem dados da empresa.',
+    say: 'Cuido da tela e de tudo que roda por trás dela.',
+    link: { label: 'Ver este caso', href: '#caso-1' },
+  },
+  {
+    title: 'Desenvolvi programas para o computador da equipe',
+    text: 'Aplicativos em Windows Forms e Avalonia UI que cada área usa todo dia:',
+    items: ['Programas para acompanhar e gerenciar o fluxo da empresa', 'Automações que rodam na máquina do usuário', 'Dados guardados em SQL Server'],
+    note: 'Tela ilustrativa, sem dados da empresa.',
+    say: 'A equipe usa esses programas todo dia.',
+    link: { label: 'Ver este caso', href: '#caso-2' },
+  },
+  {
+    title: 'Criei robôs que fazem o trabalho repetitivo',
+    text: 'Tarefas que eram feitas à mão e agora rodam sozinhas:',
+    items: [
+      'Robôs em Selenium que operam sistemas de terceiros',
+      'Leitura de PDFs com OCR: os campos entram no sistema sem digitação',
+      'Macros VBA para as rotinas do Excel',
+    ],
+    say: 'Tarefa repetida? Deixa com o robô.',
+    link: { label: 'Ver este caso', href: '#caso-5' },
+  },
+  {
+    title: 'Automatizei a conciliação bancária',
+    text: 'O financeiro conferia os lançamentos à mão. Desenvolvi a ferramenta que baixa os lançamentos pelas APIs dos bancos e compara com a base da empresa automaticamente.',
+    say: 'Antes, isso tudo era conferido à mão.',
+    link: { label: 'Ver este caso', href: '#caso-3' },
+  },
+  {
+    title: 'O que mais faço no dia a dia',
+    text: 'Participo do começo ao fim de cada sistema:',
+    items: [
+      'Levantamento de requisitos',
+      'Modelagem e otimização de bancos SQL Server e PostgreSQL',
+      'Relatórios com KPIs operacionais e financeiros para a gestão',
+      'Publicação automática das versões com Azure DevOps',
+    ],
+    say: 'Acompanho o sistema do pedido até a entrega.',
+    link: { label: 'Ver a experiência', href: '#experiencia' },
+  },
+  {
+    title: 'Brasil Medido',
+    text: 'Projeto pessoal, no ar: um mapa do Brasil com 16 indicadores oficiais do IBGE. Clique num estado e veja os municípios.',
+    say: 'Esse eu fiz por conta própria. Pode abrir!',
+    link: { label: 'Abrir o site', href: 'https://welberc1.github.io/BrasilMedido/' },
+    more: { label: 'Detalhes', href: '#projetos' },
+  },
+  {
+    title: 'Trilha da Multiplicação',
+    text: 'Aplicativo gamificado para ensinar multiplicação no Ensino Fundamental I. Nasceu do meu Trabalho de Graduação, aprovado com nota máxima.',
+    say: 'Meu trabalho de graduação virou um jogo!',
+    link: { label: 'Ver o projeto', href: '#projetos' },
+    more: { label: 'Falar comigo', href: '#contato' },
+  },
+];
+
+export const marquee = ['.NET', 'C#', 'React', 'TypeScript', 'SQL Server', 'PostgreSQL', 'Azure', 'Python', 'Selenium', 'Avalonia UI', 'JavaScript', 'Git'];

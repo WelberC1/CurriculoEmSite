@@ -1,30 +1,43 @@
-import { About } from './components/About';
-import { Cases } from './components/Cases';
-import { Contact } from './components/Contact';
-import { Education } from './components/Education';
-import { Experience } from './components/Experience';
-import { Footer } from './components/Footer';
-import { Hero } from './components/Hero';
-import { Nav } from './components/Nav';
-import { Projects } from './components/Projects';
-import { Skills } from './components/Skills';
-import { Field } from './components/Field';
-import { useReveal } from './hooks/useReveal';
+import { Contact, Education, Experience, Skills } from './components/Career';
+import { IconTheme, Monogram } from './components/Icons';
+import { About, Hero, Stops } from './components/Intro';
+import { LogoSprite, Marquee } from './components/Tech';
+import { Cases, Projects } from './components/Work';
+import { marquee, navSections, profile } from './data/content';
 
-export default function App() {
-  useReveal();
-
+// Vira HTML no build (vite.config.ts). Nada daqui roda no navegador: a interação fica em main.ts.
+export function App() {
   return (
     <>
-      <a className="skip-link" href="#conteudo">
-        Pular para o conteúdo
+      <a className="skip" href="#conteudo">
+        Ir para o conteúdo
       </a>
-
-      <Field />
-      <Nav />
-
-      <main id="conteudo">
+      <LogoSprite />
+      <header className="header">
+        <div className="progress" aria-hidden="true" />
+        <div className="container">
+          <a className="header__brand" href="#topo">
+            <Monogram size={30} />
+            {profile.name}
+          </a>
+          <nav aria-label="Seções">
+            <ul>
+              {navSections.map((section) => (
+                <li key={section.id}>
+                  <a href={`#${section.id}`}>{section.label}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <button type="button" className="icon-btn" id="tema" aria-label="Alternar tema claro e escuro">
+            <IconTheme size={20} />
+          </button>
+        </div>
+      </header>
+      <main id="conteudo" tabIndex={-1}>
         <Hero />
+        <Marquee items={marquee} />
+        <Stops />
         <About />
         <Cases />
         <Projects />
@@ -33,8 +46,6 @@ export default function App() {
         <Education />
         <Contact />
       </main>
-
-      <Footer />
     </>
   );
 }

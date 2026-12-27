@@ -1,0 +1,12 @@
+# Welber Caetano Santos
+
+> Portfólio de Welber Caetano Santos, desenvolvedor de software pleno em .NET e C#, com front-end em React e TypeScript.
+
+## Páginas
+
+- [Portfólio](https://welberc.dev/): projetos, experiência, stack, formação e contato
+
+## Projetos
+
+- [Brasil Medido](https://welberc1.github.io/BrasilMedido/): atlas dos indicadores oficiais do IBGE, por estado e por município
+- [Trilha da Multiplicação](https://github.com/WelberC1/TrilhaDaMultiplicacao.Desktop): aplicação desktop gamificada para o ensino da multiplicação
