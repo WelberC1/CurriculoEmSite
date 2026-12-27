@@ -38,21 +38,25 @@
 .stop:nth-child(8) { --stage: radial-gradient(110% 90% at 100% 0, #ffb08a, transparent 55%), linear-gradient(200deg, #f2603f, #b8371f); }
 .scene { width: 100%; max-width: 44rem; }
 .scene svg { display: block; width: 100%; overflow: visible; }
-.scene .trail { width: min(100%, 24rem); max-height: 60svh; margin-inline: auto; }
 .shot { overflow: hidden; border-radius: 14px; box-shadow: 0 24px 50px rgb(0 0 0 / 0.45); }
 
 /* Peças das telas */
 .s-paper { fill: #fff; } .s-soft { fill: #edf2fd; } .s-side { fill: #f4f7fe; } .s-dark { fill: #1b2a5e; } .s-grey { fill: #bac6e2; }
 .s-bar { fill: #101b4d; } .s-frame { fill: #0a1136; } .s-stand { fill: #c3d0f2; } .s-edge { stroke: #cdd8f0; }
 .s-blue { fill: #2f6bff; } .s-coral { fill: #ff7a63; } .s-yellow { fill: #ffd36b; } .s-cyan { fill: #63e0ff; } .s-teal { fill: #14a38b; }
-.s-cyl { fill: #ff7a63; } .s-rim { fill: none; stroke: rgb(255 255 255 / 0.45); stroke-width: 1.5; }
+.s-sky { fill: #d9e8ff; } .s-sea { fill: #2f8fe8; } .s-todo { fill: #fff; stroke: #bac6e2; stroke-width: 1.5; }
+.s-track, .s-crane { fill: none; stroke: #bac6e2; stroke-width: 2; } .s-crane { stroke: #ff7a63; stroke-width: 2.5; }
+.s-ship { translate: 150px 0; }
+.s-route { fill: none; stroke: #7f9be0; stroke-width: 2; stroke-dasharray: 4 5; } .s-plane { translate: 190px 69px; }
+.s-robot { fill: #f4f7fe; } .s-keys { fill: #24388f; } .s-editor { fill: #0a1136; }
+.s-arm, .s-smile { fill: none; stroke: #0c1748; stroke-width: 11; stroke-linecap: round; } .s-smile { stroke: #63e0ff; stroke-width: 3; }
+.s-robo-cursor { translate: 60px 172px; }
 .s-core { fill: #0c1748; } .s-ring { fill: rgb(255 255 255 / 0.14); }
 .s-shadow { fill: rgb(3 8 38 / 0.28); }
 .s-wire, .s-pulse, .s-link { fill: none; stroke-width: 3; stroke-linecap: round; }
 .s-wire { stroke: rgb(255 255 255 / 0.38); }
 .s-pulse { stroke: #63e0ff; stroke-width: 5; stroke-dasharray: 0.09 0.91; stroke-dashoffset: 0.6; }
 .s-pulse--back { stroke: #ffb3a4; stroke-dashoffset: 0.25; }
-.s-pulse--field { stroke: #fff; stroke-dashoffset: 0.5; }
 .s-icon { fill: none; stroke: #2456e8; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .s-gear { fill: #63e0ff; }
 .scene text { fill: #1b2a5e; font-family: var(--sans); }
@@ -61,23 +65,34 @@
 .scene .s-tiny { fill: #44527e; font-size: 8px; font-weight: 500; }
 .scene .s-tiny--strong { fill: #1b2a5e; font-weight: 700; }
 .scene .s-tiny--on { fill: #fff; }
+.scene .s-line-no { fill: #8496cf; }
 .scene .s-chip, .scene .s-core-label { text-anchor: middle; }
 .scene .s-core-label { fill: #fff; font-size: 13px; font-weight: 700; }
 .s-wait { fill: #ffe6ae; } .s-done { fill: #b9f0df; }
 .s-donut { fill: none; stroke: #dbe5fb; stroke-width: 11; }
 .s-donut--fill { stroke: #14a38b; stroke-dasharray: 0.68 1; }
 .s-cursor { fill: #ffd36b; stroke: #0a1136; stroke-width: 1.4; stroke-linejoin: round; }
-.s-walk { translate: 214px 100px; }
-.s-found { fill: rgb(255 122 99 / 0.22); stroke: #ff7a63; stroke-width: 1.4; }
-.s-scan { fill: #2f6bff; translate: 0 150px; }
+.s-walk { translate: 262px 140px; }
 .s-antenna { fill: none; stroke: #0c1748; stroke-width: 4; }
-.s-face { fill: #24388f; } .s-eye { fill: #63e0ff; }
+.s-eye { fill: #63e0ff; }
 .s-match { fill: rgb(20 163 139 / 0.16); stroke: #14a38b; stroke-width: 1.4; }
 .s-link { stroke: #fff; stroke-dasharray: 1; }
 .s-check path, .s-white-line { fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
-.s-pop, .s-check, .s-grow, .s-gear, .s-eye, .s-type { transform-box: fill-box; transform-origin: center; }
+.s-pop, .s-check, .s-grow, .s-gear, .s-eye, .s-type, .s-line, .s-press { transform-box: fill-box; transform-origin: center; }
 .s-grow { transform-origin: bottom; }
-.s-type { transform-origin: left; }
+.s-type, .s-line { transform-origin: left; }
+.s-check--step path { stroke-width: 1.8; }
+
+/* Trilha da Multiplicação */
+.t-app { fill: #131c4a; } .t-card { fill: #202e6b; stroke: #33448c; } .t-locked { fill: #33448c; }
+.t-path { fill: none; stroke: #33448c; stroke-width: 6; stroke-linecap: round; } .t-path--done { stroke: #14a38b; } .t-next { stroke-dasharray: 1; }
+.scene .t-number, .scene .t-heading, .scene .t-sum { fill: #fff; font-weight: 700; text-anchor: middle; }
+.scene .t-number { font-size: 15px; } .scene .t-heading { font-size: 14px; } .scene .t-sum { font-size: 28px; }
+.scene .t-sum--right { fill: #63e0ff; } .t-ask { opacity: 0; }
+.t-time { scale: 0.55 1; } .t-cursor { translate: 326px 194px; }
+.t-body { fill: #7fe7ff; } .t-wing { fill: #d9f8ff; } .t-belly { fill: #fff; } .t-owl .s-eye { fill: #0c1748; }
+.t-time, .t-star, .t-owl { transform-box: fill-box; transform-origin: center; }
+.t-time { transform-origin: left; }
 
 @media (min-width: 640px) and (max-width: 999px) {
   .scene { max-width: 34rem; }
@@ -118,16 +133,29 @@
     .s-float { animation: flutuar 6s ease-in-out infinite; }
     .s-change { animation: trocar 9s calc(var(--i) * 1.4s) infinite both; }
     .s-walk { animation: passear 9s ease-in-out infinite; }
-    .s-drag { animation: arrastar 5s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
-    .s-scan { animation: varrer 6s linear infinite; }
-    .s-found { animation: achar 6s calc(var(--i) * 0.72s) infinite both; }
+    .s-plane { animation: voar 9s cubic-bezier(0.45, 0, 0.35, 1) infinite; }
+    .s-ship { animation: navegar 10s cubic-bezier(0.45, 0, 0.35, 1) infinite; }
+    .s-robo-cursor { animation: operar 6s ease-in-out infinite; }
+    .s-press { animation: apertar 6s infinite; }
+    .s-sent { animation: enviado 6s infinite; }
+    .s-tap { animation: teclar 460ms calc(var(--i) * -230ms) ease-in-out infinite alternate; }
+    .s-line { animation: digitar 9s calc(var(--i) * 0.42s) infinite both; }
+    .s-built { animation: achar 9s calc(0.8s + var(--i) * 0.42s) infinite both; }
     .s-type { animation: digitar 6s calc(0.5s + var(--i) * 0.72s) infinite both; }
-    .s-pulse--field { animation: campo 6s calc(0.15s + var(--i) * 0.72s) infinite both; }
     .s-bob { animation: flutuar 3s ease-in-out infinite; }
     .s-eye { animation: piscar 4s infinite; }
     .s-link { animation: ligar 6s calc(var(--i) * 0.5s) infinite both; }
     .s-check { animation: conferir 6s calc(0.3s + var(--i) * 0.5s) infinite both; }
+    .s-check--step { animation: conferir 10s calc(0.2s + var(--i) * 1.1s) infinite both; }
     .s-match { animation: achar 6s calc(0.3s + var(--i) * 0.5s) infinite both; }
+    .t-time { animation: tempo 8s linear infinite; }
+    .t-cursor { animation: responder 8s ease-in-out infinite; }
+    .t-ask { animation: perguntar 8s infinite; }
+    .t-win { animation: acertar 8s infinite; }
+    .t-unlock { animation-name: liberar; }
+    .t-star { animation: estrela 8s calc(var(--i) * 160ms) var(--out) infinite both; }
+    .t-next { animation: avancar-fase 8s ease-in-out infinite; }
+    .t-owl { animation: comemorar 8s ease-in-out infinite; }
     .shot img { animation: olhar 14s ease-in-out infinite alternate; }
   }
 }
@@ -140,13 +168,24 @@
 @keyframes rosca { from { stroke-dasharray: 0 1; } }
 @keyframes flutuar { 50% { translate: 0 -7px; } }
 @keyframes trocar { 0%, 22% { opacity: 0; } 25%, 92% { opacity: 1; } 100% { opacity: 0; } }
-@keyframes passear { 0%, 8% { translate: 250px 170px; } 20%, 30% { translate: 214px 66px; } 40%, 48% { translate: 222px 118px; } 58%, 66% { translate: 212px 170px; } 100% { translate: 250px 170px; } }
-@keyframes arrastar { 0%, 18% { translate: 0 0; } 52%, 82% { translate: 102px 34px; } 90%, 100% { translate: 102px 34px; opacity: 0; } }
-@keyframes varrer { 0% { translate: 0 0; } 50%, 100% { translate: 0 150px; } 58%, 100% { opacity: 0; } }
+@keyframes passear { 0%, 8%, 100% { translate: 262px 176px; } 18%, 26% { translate: 262px 113px; } 36%, 46% { translate: 262px 167px; } 60%, 88% { translate: 40px 42px; } }
+@keyframes voar { 0% { translate: 110px 69px; opacity: 0; } 5% { opacity: 1; } 60%, 88% { translate: 240px 69px; opacity: 1; } 94%, 100% { translate: 240px 69px; opacity: 0; } }
+@keyframes navegar { 0% { translate: 72px 0; opacity: 0; } 5% { opacity: 1; } 45%, 84% { translate: 194px 0; opacity: 1; } 90%, 100% { translate: 194px 0; opacity: 0; } }
+@keyframes operar { 0%, 100% { translate: 150px 130px; } 11%, 17% { translate: 130px 58px; } 24%, 30% { translate: 100px 97px; } 37%, 47% { translate: 150px 136px; } 56%, 72% { translate: 60px 172px; } }
+@keyframes apertar { 0%, 56%, 63%, 100% { scale: 1; } 59% { scale: 0.9; } }
+@keyframes enviado { 0%, 60% { opacity: 0; } 64%, 92% { opacity: 1; } 98%, 100% { opacity: 0; } }
+@keyframes teclar { to { translate: 0 -7px; } }
 @keyframes achar { 0%, 3% { opacity: 0; } 7%, 80% { opacity: 1; } 86%, 100% { opacity: 0; } }
 @keyframes digitar { 0%, 5% { scale: 0 1; } 16%, 78% { scale: 1; opacity: 1; } 84%, 100% { scale: 1; opacity: 0; } }
-@keyframes campo { from { stroke-dashoffset: 1.09; } 14%, 100% { stroke-dashoffset: 0.09; } 15%, 100% { opacity: 0; } }
 @keyframes piscar { 0%, 92%, 100% { scale: 1; } 96% { scale: 1 0.1; } }
 @keyframes ligar { 0% { stroke-dashoffset: 1; } 8%, 80% { stroke-dashoffset: 0; opacity: 1; } 86%, 100% { opacity: 0; } }
 @keyframes conferir { 0%, 2% { scale: 0; } 9%, 80% { scale: 1; opacity: 1; } 86%, 100% { scale: 1; opacity: 0; } }
 @keyframes olhar { from { scale: 1; } to { scale: 1.12; } }
+@keyframes tempo { 0% { scale: 1; } 36%, 94% { scale: 0.55 1; } 100% { scale: 1; } }
+@keyframes responder { 0%, 6%, 100% { translate: 200px 236px; } 16%, 20% { translate: 206px 160px; } 32%, 60% { translate: 326px 194px; } 34% { translate: 326px 197px; } }
+@keyframes perguntar { 0%, 35% { opacity: 1; } 37%, 95% { opacity: 0; } 98%, 100% { opacity: 1; } }
+@keyframes acertar { 0%, 35% { opacity: 0; } 37%, 94% { opacity: 1; } 97%, 100% { opacity: 0; } }
+@keyframes estrela { 0%, 42% { scale: 0; } 48%, 90% { scale: 1; opacity: 1; } 94%, 100% { scale: 1; opacity: 0; } }
+@keyframes avancar-fase { 0%, 48% { stroke-dashoffset: 1; opacity: 0; } 49% { opacity: 1; } 62%, 94% { stroke-dashoffset: 0; opacity: 1; } 97%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes comemorar { 0%, 36%, 56%, 100% { translate: 0 0; rotate: 0deg; } 41% { translate: 0 -16px; rotate: -5deg; } 46% { translate: 0 0; } 51% { translate: 0 -11px; rotate: 5deg; } }
+@keyframes liberar { 0%, 60% { opacity: 0; } 65%, 94% { opacity: 1; } 97%, 100% { opacity: 0; } }

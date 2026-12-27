@@ -97,7 +97,9 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
         {project.art === 'mapa' ? (
           <img src="/img/brasil-medido.webp" width={1280} height={800} loading="lazy" alt="Tela do Brasil Medido: mapa com a taxa de desocupação de cada estado" />
         ) : (
-          <TrailArt />
+          <div className="scene">
+            <TrailArt />
+          </div>
         )}
       </div>
     </article>

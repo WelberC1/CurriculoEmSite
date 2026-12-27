@@ -33,7 +33,7 @@ const glyphs: Record<string, string> = {
   'Arquivos': 'M6 3h8l4 4v14H6ZM14 3v4h4M9 12h6M9 16h6',
   'Sistemas internos': 'M3 5h18v11H3ZM9 20h6M12 16v4',
   'Governo': 'M5 12a7 7 0 0 1 14 0ZM12 5V2M4 12h16M6 12v6M12 12v6M18 12v6M4 20h16',
-  'Outros serviços': 'M7 18a4 4 0 0 1 0-8 5.5 5.5 0 0 1 10.500-1A4.500 4.500 0 0 1 17 18Z',
+  'Outros serviços': 'M7 18a4 4 0 0 1 0-8 5.5 5.5 0 0 1 10.5-1A4.5 4.5 0 0 1 17 18Z',
 };
 
 function Integrations() {
@@ -85,43 +85,69 @@ function Web() {
   return (
     <svg viewBox="0 0 400 300">
       <g className="s-float">
-        <Window x={186} y={14} w={204} h={150} title="Intranet">
-          {[34, 52, 44, 70, 86].map((h, i) => (
-            <Box key={i} className={`s-grow ${i === 4 ? 's-coral' : 's-blue'}`} style={at(i)} x={16 + i * 19} y={134 - h} width={12} height={h} r={2} />
+        <Window x={166} y={8} w={226} h={176} title="Intranet da equipe">
+          <text className="s-tiny s-tiny--strong" x={14} y={41}>
+            Processos por mês
+          </text>
+          {[16, 24, 20, 30, 27, 36].map((h, i) => (
+            <Box key={i} className={`s-grow ${i === 5 ? 's-coral' : 's-blue'}`} style={at(i)} x={14 + i * 20} y={84 - h} width={13} height={h} r={2} />
           ))}
-          <g transform="translate(158 88) rotate(-90)">
-            <circle className="s-donut" r={25} />
-            <circle className="s-donut s-donut--fill" r={25} pathLength={1} />
+          <g transform="translate(180 72) rotate(-90)">
+            <circle className="s-donut" r={24} />
+            <circle className="s-donut s-donut--fill" r={24} pathLength={1} />
           </g>
+          {['Importação', 'Exportação'].map((name, i) => (
+            <g key={name}>
+              <Box className={i ? 's-grey' : 's-teal'} x={150} y={114 + i * 15} width={8} height={8} r={2} />
+              <text className="s-tiny" x={163} y={121 + i * 15}>
+                {name}
+              </text>
+            </g>
+          ))}
         </Window>
       </g>
-      <Window x={10} y={82} w={296} h={200} title="Portal do cliente">
-        <path className="s-side" d="M0 26H66V200H10A10 10 0 0 1 0 190Z" />
-        {['Acompanhar', 'Relatórios', 'Indicadores', 'Dashboards'].map((name, i) => (
+      <Window x={8} y={100} w={290} h={190} title="Portal do cliente">
+        <path className="s-side" d="M0 26H68V190H10A10 10 0 0 1 0 180Z" />
+        {['Processos', 'Relatórios', 'Indicadores', 'Dashboards'].map((name, i) => (
           <g key={name}>
-            {i === 0 && <Box className="s-blue" x={5} y={37} width={56} height={16} r={4} />}
-            <text className={i ? 's-tiny' : 's-tiny s-tiny--on'} x={10} y={48 + i * 21}>
+            {i === 0 && <Box className="s-blue" x={5} y={36} width={58} height={17} r={4} />}
+            <text className={i ? 's-tiny' : 's-tiny s-tiny--on'} x={11} y={47.5 + i * 22}>
               {name}
             </text>
           </g>
         ))}
-        <text className="s-label" x={80} y={48}>
-          Acompanhamento
+        <text className="s-label" x={78} y={45}>
+          Meus processos
         </text>
-        {[0, 1, 2, 3, 4].map((i) => (
-          <g key={i} transform={`translate(80 ${59 + i * 26})`}>
-            <Box className="s-soft" width={204} height={20} r={5} />
-            <Box className="s-dark" x={8} y={8} width={[44, 58, 36, 52, 40][i]} height={4} r={2} />
-            <Box className="s-grey" x={78} y={8} width={[34, 26, 40, 30, 36][i]} height={4} r={2} />
-            <Box className={i % 2 ? 's-done' : 's-wait'} x={132} y={3} width={66} height={14} r={4} />
-            <text className="s-tiny s-chip" x={165} y={13}>
-              {i % 2 ? 'Concluído' : 'Em andamento'}
+        <Box className="s-sky" x={78} y={53} width={202} height={42} r={6} />
+        <path className="s-route" d="M96 69H262" />
+        <circle className="s-coral" cx={96} cy={69} r={4} />
+        <circle className="s-teal" cx={262} cy={69} r={4} />
+        <text className="s-tiny s-chip" x={99} y={87}>
+          Origem
+        </text>
+        <text className="s-tiny s-chip" x={260} y={87}>
+          Destino
+        </text>
+        <g className="s-plane">
+          <path className="s-blue" d="M14 0c0-2-3-2.5-5-2.5H4L-3-11H-6L-3-2.5H-8L-11-6H-13L-11.5 0-13 6H-11L-8 2.5H-3L-6 11H-3L4 2.5H9C11 2.5 14 2 14 0Z" />
+        </g>
+        {[['Importação', 'Em trânsito'], ['Exportação', 'Embarcado'], ['Importação', 'Desembaraço']].map(([kind, stage], i) => (
+          <g key={stage} transform={`translate(78 ${101 + i * 27})`}>
+            <Box className="s-soft" width={202} height={23} r={5} />
+            <text className="s-tiny s-tiny--strong" x={9} y={14.5}>
+              {kind}
             </text>
-            {i % 2 === 0 && (
+            <Box className="s-grey" x={66} y={9.5} width={[40, 32, 46][i]} height={4} r={2} />
+            <Box className={i === 1 ? 's-done' : 's-wait'} x={130} y={4} width={64} height={15} r={4} />
+            <text className="s-tiny s-chip" x={162} y={14.5}>
+              {stage}
+            </text>
+            {i !== 1 && (
               <g className="s-change" style={at(i / 2)}>
-                <Box className="s-done" x={132} y={3} width={66} height={14} r={4} />
-                <text className="s-tiny s-chip" x={165} y={13}>
-                  Concluído
+                <Box className="s-done" x={130} y={4} width={64} height={15} r={4} />
+                <text className="s-tiny s-chip" x={162} y={14.5}>
+                  Entregue
                 </text>
               </g>
             )}
@@ -135,48 +161,60 @@ function Web() {
   );
 }
 
+const steps = ['Embarque', 'Chegada', 'DUIMP', 'Desembaraço', 'Entrega'];
+
 function Desktop() {
-  const card = (x: number, y: number, tone: string, i = 0) => (
-    <g key={`${x}-${y}`} className="s-pop" style={at(i)}>
-      <Box className="s-paper s-edge" x={x} y={y} width={82} height={29} r={5} />
-      <Box className={tone} x={x + 8} y={y + 8} width={22} height={5} r={2} />
-      <Box className="s-grey" x={x + 8} y={y + 18} width={58} height={4} r={2} />
-    </g>
-  );
   return (
     <svg viewBox="0 0 400 300">
       <path className="s-stand" d="M172 244h56l8 34h-72ZM130 278h140a6 6 0 0 1 6 6H124a6 6 0 0 1 6-6Z" />
       <Box className="s-shadow" x={34} y={26} width={332} height={226} r={16} />
       <Box className="s-frame" x={30} y={14} width={340} height={232} r={14} />
-      <Window x={40} y={24} w={320} h={212} title="Controle da operação">
-        {['Abrir', 'Salvar', 'Exportar', 'Filtrar'].map((name, i) => (
+      <Window x={40} y={24} w={320} h={212} title="Gestão de processos de comércio exterior">
+        <path className="s-side" d="M0 26H62V212H10A10 10 0 0 1 0 202Z" />
+        {['Importação', 'Exportação', 'DUIMP', 'DUE', 'Coleta', 'Follow-Up'].map((name, i) => (
           <g key={name}>
-            <Box className={i ? 's-soft' : 's-blue'} x={10 + i * 54} y={33} width={48} height={16} r={4} />
-            <text className={`s-tiny s-chip ${i ? '' : 's-tiny--on'}`} x={34 + i * 54} y={44}>
+            {i === 0 && <Box className="s-blue" x={4} y={35} width={54} height={17} r={4} />}
+            <text className={i ? 's-tiny' : 's-tiny s-tiny--on'} x={9} y={46.5 + i * 22}>
               {name}
             </text>
           </g>
         ))}
-        {['A fazer', 'Em andamento', 'Pronto'].map((name, i) => (
-          <g key={name}>
-            <Box className="s-soft" x={10 + i * 102} y={57} width={96} height={146} r={7} />
-            <text className="s-tiny s-tiny--strong" x={18 + i * 102} y={71}>
-              {name}
-            </text>
-          </g>
-        ))}
-        {card(17, 78, 's-coral', 1)}
-        {card(17, 112, 's-coral', 2)}
-        {card(17, 146, 's-coral', 3)}
-        {card(119, 78, 's-yellow', 2)}
-        {card(221, 78, 's-teal', 3)}
-        {card(221, 112, 's-teal', 4)}
-        <g className="s-drag">
-          {card(119, 112, 's-blue')}
-          <g transform="translate(180 130)">
-            <Cursor />
-          </g>
+        <Box className="s-sky" x={70} y={34} width={242} height={58} r={6} />
+        <path className="s-crane" d="M290 80V46M298 80V46M268 46H306M274 46V56M286 80H302" />
+        <g className="s-ship">
+          {['s-coral', 's-yellow', 's-teal', 's-coral'].map((tone, i) => (
+            <Box key={i} className={tone} x={18 + i * 11} y={i % 2 ? 58 : 65} width={10} height={i % 2 ? 13 : 6} r={1} />
+          ))}
+          <path className="s-paper" d="M5 58H15V71H5Z" />
+          <path className="s-core" d="M0 71H70L62 84H7Z" />
         </g>
+        <path className="s-sea" d="M70 80q7.560-5 15.120 0t15.120 0 15.120 0 15.120 0 15.120 0 15.120 0 15.120 0 15.120 0 15.120 0 15.120 0 15.120 0 15.120 0 15.120 0 15.120 0 15.120 0 15.2 0V86a6 6 0 0 1-6 6H76a6 6 0 0 1-6-6Z" />
+        <path className="s-track" d="M94 107H288" />
+        {steps.map((name, i) => (
+          <g key={name}>
+            <circle className="s-todo" cx={94 + i * 48.5} cy={107} r={7} />
+            <g className="s-check s-check--step" style={at(i)}>
+              <circle className="s-teal" cx={94 + i * 48.5} cy={107} r={7} />
+              <path d={`m${90.5 + i * 48.5} 107 2.5 2.5 4.5-5`} />
+            </g>
+            <text className="s-tiny s-chip" x={94 + i * 48.5} y={124}>
+              {name}
+            </text>
+          </g>
+        ))}
+        {[['Importação', 'Em trânsito'], ['Importação', 'DUIMP registrada'], ['Exportação', 'Embarcado']].map(([kind, stage], i) => (
+          <g key={stage} transform={`translate(70 ${132 + i * 25})`}>
+            <Box className="s-soft" width={242} height={21} r={5} />
+            <Box className="s-dark" x={8} y={8} width={[38, 32, 42][i]} height={5} r={2} />
+            <text className="s-tiny s-tiny--strong" x={64} y={13.5}>
+              {kind}
+            </text>
+            <Box className={i ? 's-done' : 's-wait'} x={156} y={3} width={78} height={15} r={4} />
+            <text className="s-tiny s-chip" x={195} y={13.5}>
+              {stage}
+            </text>
+          </g>
+        ))}
       </Window>
     </svg>
   );
@@ -185,40 +223,53 @@ function Desktop() {
 function Robots() {
   return (
     <svg viewBox="0 0 400 300">
-      <Box className="s-shadow" x={28} y={52} width={128} height={196} r={12} />
-      <path className="s-paper" d="M34 40H132L156 64V230a10 10 0 0 1-10 10H34a10 10 0 0 1-10-10V50A10 10 0 0 1 34 40Z" />
-      <path className="s-grey" d="M132 40 156 64H138a6 6 0 0 1-6-6Z" />
-      <Box className="s-coral" x={36} y={54} width={34} height={17} r={4} />
-      <text className="s-tiny s-chip s-tiny--on" x={53} y={66}>
-        PDF
-      </text>
-      {[0, 1, 2, 3].map((i) => (
-        <g key={i}>
-          <Box className="s-grey" x={36} y={86 + i * 36} width={38} height={4} r={2} />
-          <Box className="s-dark" x={36} y={96 + i * 36} width={[86, 62, 94, 70][i]} height={6} r={3} />
-          <Box className="s-found" style={at(i)} x={31} y={91 + i * 36} width={[96, 72, 104, 80][i]} height={16} r={4} />
-        </g>
-      ))}
-      <Box className="s-scan" x={18} y={78} width={144} height={3} r={1.5} />
-      <Window x={236} y={78} w={150} h={176} title="Sistema">
-        {[0, 1, 2, 3].map((i) => (
+      <Window x={164} y={16} w={224} h={196} title="Sistema de terceiros">
+        {[0, 1, 2].map((i) => (
           <g key={i}>
-            <Box className="s-soft s-edge" x={12} y={38 + i * 32} width={126} height={22} r={5} />
-            <Box className="s-type s-blue" style={at(i)} x={20} y={46 + i * 32} width={[86, 62, 94, 70][i]} height={6} r={3} />
+            <Box className="s-grey" x={18} y={40 + i * 39} width={[46, 62, 38][i]} height={5} r={2} />
+            <Box className="s-soft s-edge" x={18} y={49 + i * 39} width={188} height={21} r={5} />
+            <Box className="s-type s-blue" style={at(i)} x={27} y={56.5 + i * 39} width={[118, 84, 140][i]} height={6} r={3} />
           </g>
         ))}
+        <g className="s-press">
+          <Box className="s-blue" x={18} y={160} width={64} height={24} r={6} />
+          <text className="s-label s-chip s-tiny--on" x={50} y={176}>
+            Enviar
+          </text>
+        </g>
+        <g className="s-sent">
+          <Box className="s-done" x={92} y={160} width={114} height={24} r={6} />
+          <text className="s-label s-chip" x={149} y={176}>
+            Tarefa concluída
+          </text>
+        </g>
+        <g className="s-robo-cursor">
+          <Cursor />
+        </g>
       </Window>
-      {[0, 1, 2, 3].map((i) => (
-        <path key={i} className="s-pulse s-pulse--field" pathLength={1} style={at(i)} d={`M${[128, 104, 136, 112][i]} ${99 + i * 36}C190 ${99 + i * 36} 200 ${127 + i * 32} 248 ${127 + i * 32}`} />
-      ))}
+      <Box className="s-frame" x={10} y={266} width={380} height={12} r={6} />
+      <Box className="s-core" x={74} y={138} width={24} height={26} r={3} />
       <g className="s-bob">
-        <path className="s-antenna" d="M200 26V12" />
-        <circle className="s-yellow" cx={200} cy={11} r={5} />
-        <Box className="s-core" x={168} y={25} width={64} height={48} r={14} />
-        <Box className="s-face" x={175} y={33} width={50} height={27} r={9} />
-        <circle className="s-eye" cx={190} cy={46} r={5} />
-        <circle className="s-eye" cx={210} cy={46} r={5} />
+        <path className="s-antenna" d="M86 62V42" />
+        <circle className="s-yellow" cx={86} cy={38} r={7} />
+        <Box className="s-core" x={22} y={104} width={14} height={28} r={5} />
+        <Box className="s-core" x={136} y={104} width={14} height={28} r={5} />
+        <Box className="s-robot" x={32} y={62} width={108} height={88} r={24} />
+        <Box className="s-core" x={43} y={78} width={86} height={50} r={16} />
+        <circle className="s-eye" cx={69} cy={101} r={8} />
+        <circle className="s-eye" cx={103} cy={101} r={8} />
+        <path className="s-smile" d="M78 114q8 6 16 0" />
       </g>
+      <path className="s-robot" d="M42 182a20 20 0 0 1 20-20H110a20 20 0 0 1 20 20V266H42Z" />
+      <Box className="s-core" x={62} y={182} width={48} height={32} r={8} />
+      <path className="s-white-line" d="m74 192-6 6 6 6m24-12 6 6-6 6m-9-14-6 16" />
+      <path className="s-keys" d="M36 252H136L146 266H26Z" />
+      {[0, 1].map((i) => (
+        <g key={i} className="s-tap" style={at(i)}>
+          <path className="s-arm" d={i ? 'M127 188C160 194 158 238 112 245' : 'M45 188C12 194 14 238 60 245'} />
+          <circle className="s-yellow" cx={i ? 110 : 62} cy={246} r={9} />
+        </g>
+      ))}
     </svg>
   );
 }
@@ -245,7 +296,7 @@ function Banking() {
           <path className="s-link" pathLength={1} d={`M164 ${78 + i * 41}H236`} />
           <g className="s-check">
             <circle className="s-teal" cx={200} cy={78 + i * 41} r={13} />
-            <path d={`m194 ${78 + i * 41} 4.500 4.500 8-9`} />
+            <path d={`m194 ${78 + i * 41} 4.5 4.5 8-9`} />
           </g>
         </g>
       ))}
@@ -253,43 +304,69 @@ function Banking() {
   );
 }
 
+// Linhas de código sem texto: [recuo, [cor, largura]...]. São desenho, não um trecho para ler.
+const code: [number, ...[string, number][]][] = [
+  [0, ['s-coral', 26], ['s-cyan', 44], ['s-grey', 20]],
+  [0, ['s-coral', 34], ['s-yellow', 58]],
+  [12, ['s-cyan', 30], ['s-grey', 46], ['s-teal', 28]],
+  [12, ['s-coral', 18], ['s-grey', 62]],
+  [24, ['s-yellow', 48], ['s-cyan', 34]],
+  [24, ['s-grey', 36], ['s-teal', 50]],
+  [12, ['s-coral', 30], ['s-cyan', 40]],
+  [0, ['s-grey', 22], ['s-yellow', 36]],
+];
+
 function Daily() {
   return (
     <svg viewBox="0 0 400 300">
-      <Window x={12} y={14} w={180} h={150} title="Requisitos">
-        {[0, 1, 2, 3].map((i) => (
-          <g key={i}>
-            <Box className="s-soft s-edge" x={14} y={40 + i * 26} width={16} height={16} r={4} />
-            <g className="s-check" style={at(i)}>
-              <Box className="s-blue" x={14} y={40 + i * 26} width={16} height={16} r={4} />
-              <path d={`m18 ${48 + i * 26} 3 3 5.500-6`} />
+      <Window x={10} y={10} w={250} h={196} title="Código">
+        <path className="s-editor" d="M0 26H250V186a10 10 0 0 1-10 10H10a10 10 0 0 1-10-10Z" />
+        {code.map(([indent, ...parts], i) => {
+          let x = 32 + indent;
+          return (
+            <g key={i}>
+              <text className="s-tiny s-line-no" x={12} y={48 + i * 19}>
+                {i + 1}
+              </text>
+              <g className="s-line" style={at(i)}>
+                {parts.map(([tone, w], n) => {
+                  const start = x;
+                  x += w + 6;
+                  return <Box key={n} className={tone} x={start} y={41 + i * 19} width={w} height={7} r={3} />;
+                })}
+              </g>
             </g>
-            <Box className="s-dark" x={40} y={45 + i * 26} width={[104, 82, 116, 70][i]} height={6} r={3} />
+          );
+        })}
+      </Window>
+      <Window x={206} y={56} w={184} h={158} title="Sistema">
+        <g className="s-built" style={at(1)}>
+          <Box className="s-blue" x={12} y={36} width={160} height={18} r={4} />
+          <Box className="s-paper" x={20} y={43} width={48} height={4} r={2} />
+        </g>
+        {[0, 1, 2].map((i) => (
+          <g key={i} className="s-built" style={at(2 + i)}>
+            <Box className="s-soft s-edge" x={12 + i * 55} y={61} width={50} height={28} r={5} />
+            <Box className={['s-coral', 's-yellow', 's-teal'][i]} x={19 + i * 55} y={68} width={20} height={6} r={3} />
+            <Box className="s-grey" x={19 + i * 55} y={79} width={34} height={4} r={2} />
+          </g>
+        ))}
+        {[0, 1, 2].map((i) => (
+          <g key={i} className="s-built" style={at(5 + i)}>
+            <Box className="s-soft" x={12} y={96 + i * 18} width={160} height={14} r={4} />
+            <Box className="s-dark" x={19} y={101 + i * 18} width={[62, 48, 70][i]} height={4} r={2} />
+            <Box className="s-done" x={128} y={99 + i * 18} width={38} height={8} r={3} />
           </g>
         ))}
       </Window>
-      <Window x={208} y={14} w={180} h={150} title="KPIs">
-        {[38, 56, 48, 74, 66, 92].map((h, i) => (
-          <Box key={i} className={`s-grow ${i === 5 ? 's-coral' : 's-blue'}`} style={at(i)} x={17 + i * 25} y={136 - h} width={17} height={h} r={3} />
-        ))}
-      </Window>
-      {['SQL Server', 'PostgreSQL'].map((name, i) => (
-        <g key={name} className="s-pop" style={at(i + 3)} transform={`translate(${14 + i * 92} 188)`}>
-          <path className={i ? 's-core' : 's-cyl'} d="M0 14C0 5 18 0 42 0S84 5 84 14V80C84 89 66 94 42 94S0 89 0 80Z" />
-          <path className="s-rim" d="M0 14C0 23 18 28 42 28S84 23 84 14M0 62C0 71 18 76 42 76S84 71 84 62" />
-          <text className={`s-label s-chip ${i ? 's-tiny--on' : ''}`} x={42} y={50}>
-            {name}
-          </text>
-        </g>
-      ))}
-      <Box className="s-frame" x={208} y={188} width={180} height={94} r={12} />
-      <path className="s-wire" d="M236 224H360" />
-      <path className="s-pulse s-pulse--slow" pathLength={1} d="M236 224H360" />
+      <Box className="s-frame" x={60} y={224} width={280} height={68} r={12} />
+      <path className="s-wire" d="M104 249H296" />
+      <path className="s-pulse s-pulse--slow" pathLength={1} d="M104 249H296" />
       {['Código', 'Build', 'Deploy'].map((name, i) => (
         <g key={name}>
-          <circle className={['s-blue', 's-blue', 's-teal'][i]} cx={238 + i * 60} cy={224} r={14} />
-          <path className="s-white-line" transform={`translate(${238 + i * 60} 224)`} d={['m-3-5-5 5 5 5m6-10 5 5-5 5', 'M0-6 6-3V4L0 7-6 4V-3ZM-6-3 0 0 6-3M0 0V7', 'M0 6V-6m-5 5 5-5 5 5'][i]} />
-          <text className="s-label s-chip s-tiny--on" x={238 + i * 60} y={260}>
+          <circle className={i === 2 ? 's-teal' : 's-blue'} cx={104 + i * 96} cy={249} r={13} />
+          <path className="s-white-line" transform={`translate(${104 + i * 96} 249)`} d={['m-3-5-5 5 5 5m6-10 5 5-5 5', 'M0-6 6-3V4L0 7-6 4V-3ZM-6-3 0 0 6-3M0 0V7', 'M0 6V-6m-5 5 5-5 5 5'][i]} />
+          <text className="s-label s-chip s-tiny--on" x={104 + i * 96} y={280}>
             {name}
           </text>
         </g>

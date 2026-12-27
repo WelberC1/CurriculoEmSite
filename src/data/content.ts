@@ -55,7 +55,7 @@ export const cases: { icon: CaseIcon; title: string; problem: string; solution: 
     problem:
       'Nem toda necessidade da operação cabe no navegador: parte do fluxo precisa de um programa rodando na máquina do usuário, e cada área pede uma coisa diferente.',
     solution:
-      'Desenvolvo aplicações desktop em Windows Forms e Avalonia UI, como automações a programas que a equipe usa todo dia para acompanhar e gerenciar o fluxo da empresa.',
+      'Desenvolvo aplicações desktop em Windows Forms e Avalonia UI, como automações a programas que a equipe usa todo dia para acompanhar e gerenciar os processos de importação e exportação.',
     result: 'Cada área tem a ferramenta que precisa, rodando onde o trabalho acontece.',
     stack: ['C#', '.NET', 'Windows Forms', 'Avalonia UI', 'Selenium', 'Playwright', 'SQL Server'],
   },
@@ -380,7 +380,7 @@ export const stops: { title: string; text: string; items?: string[]; note?: stri
   },
   {
     title: 'Desenvolvo o portal do cliente e a intranet',
-    text: 'São os sistemas web que os clientes e a equipe da empresa usam. Neles eu entrego:',
+    text: 'No portal, o cliente acompanha os processos de importação e exportação dele. Na intranet, a equipe acompanha a operação. Nos dois eu entrego:',
     items: ['Telas de acompanhamento', 'Relatórios, indicadores e dashboards', 'As APIs em .NET que alimentam as telas'],
     note: 'Telas ilustrativas, sem dados da empresa.',
     say: 'Cuido da tela e de tudo que roda por trás dela.',
@@ -388,8 +388,8 @@ export const stops: { title: string; text: string; items?: string[]; note?: stri
   },
   {
     title: 'Desenvolvi programas para o computador da equipe',
-    text: 'Aplicativos em Windows Forms e Avalonia UI que cada área usa todo dia:',
-    items: ['Programas para acompanhar e gerenciar o fluxo da empresa', 'Automações que rodam na máquina do usuário', 'Dados guardados em SQL Server'],
+    text: 'Aplicações de gestão para comércio exterior, em Windows Forms e Avalonia UI:',
+    items: ['Gerenciamento de processos de importação e exportação', 'Acompanhamento de cada etapa do processo, incluindo a DUIMP', 'Automações que rodam na máquina do usuário', 'Dados guardados em SQL Server'],
     note: 'Tela ilustrativa, sem dados da empresa.',
     say: 'A equipe usa esses programas todo dia.',
     link: { label: 'Ver este caso', href: '#caso-2' },
@@ -413,14 +413,15 @@ export const stops: { title: string; text: string; items?: string[]; note?: stri
   },
   {
     title: 'O que mais faço no dia a dia',
-    text: 'Participo do começo ao fim de cada sistema:',
+    text: 'Programar, da API até a tela que o usuário usa:',
     items: [
-      'Levantamento de requisitos',
-      'Modelagem e otimização de bancos SQL Server e PostgreSQL',
-      'Relatórios com KPIs operacionais e financeiros para a gestão',
-      'Publicação automática das versões com Azure DevOps',
+      'APIs e sistemas em C# e .NET',
+      'Telas web com Razor Pages e JavaScript, e aplicações desktop',
+      'Integrações com outros sistemas e robôs de automação',
+      'Banco de dados em SQL Server e PostgreSQL',
+      'Publicação das versões com Azure DevOps',
     ],
-    say: 'Acompanho o sistema do pedido até a entrega.',
+    say: 'Escrevo o código e levo até a publicação.',
     link: { label: 'Ver a experiência', href: '#experiencia' },
   },
   {
